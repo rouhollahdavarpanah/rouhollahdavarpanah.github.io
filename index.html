@@ -3,1408 +3,456 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Rouhollah Davarpanah – Environmental Researcher specializing in Hydrology and Water Resources Management. PhD Candidate at Warsaw University of Life Sciences.">
-<title>Rouhollah Davarpanah | Hydrologist & Water Resources Researcher</title>
+<meta name="description" content="Rouhollah Davarpanah – Hydrologist and Water Resources Researcher. PhD Candidate at Warsaw University of Life Sciences.">
+<title>Rouhollah Davarpanah | Hydrologist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --navy: #0B1929;
-  --navy-mid: #122236;
-  --navy-card: #1A3248;
-  --navy-hover: #1E3A55;
-  --cyan: #00D4FF;
-  --cyan-dim: rgba(0,212,255,0.12);
-  --cyan-glow: rgba(0,212,255,0.25);
-  --glacier: #E8F4F8;
-  --slate: #7FA8C0;
-  --slate-dim: #4A7A96;
-  --white: #ffffff;
-  --border: rgba(0,212,255,0.15);
-  --border-hover: rgba(0,212,255,0.4);
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--navy);
-  color: var(--glacier);
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--navy); }
-::-webkit-scrollbar-thumb { background: var(--slate-dim); border-radius: 3px; }
-
-/* ── CANVAS & WAVE ── */
-#wave-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 48px;
-  height: 64px;
-  background: rgba(11,25,41,0.85);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  transition: background var(--transition);
-}
-
-.nav-logo {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--white);
-}
-.nav-logo span { color: var(--cyan); }
-
-.nav-tabs {
-  display: flex;
-  gap: 2px;
-}
-
-.nav-tab {
-  padding: 7px 16px;
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--slate);
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition);
-  white-space: nowrap;
-}
-.nav-tab:hover { color: var(--glacier); background: var(--cyan-dim); }
-.nav-tab.active { color: var(--cyan); background: var(--cyan-dim); font-weight: 500; }
-
-.nav-cv {
-  padding: 8px 18px;
-  background: var(--cyan);
-  color: var(--navy);
-  border: none;
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all var(--transition);
-}
-.nav-cv:hover { background: #33DDFF; transform: translateY(-1px); }
-
-/* ── HERO ── */
-#hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 120px 48px 80px;
-  overflow: hidden;
-}
-
-.hero-bg-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 720px;
-}
-
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  margin-bottom: 24px;
-  opacity: 0;
-  animation: fadeUp 0.7s 0.1s forwards;
-}
-.hero-eyebrow::before {
-  content: '';
-  display: block;
-  width: 24px;
-  height: 1px;
-  background: var(--cyan);
-}
-
-.hero-name {
-  font-family: var(--font-display);
-  font-size: clamp(44px, 6vw, 76px);
-  font-weight: 700;
-  line-height: 1.0;
-  letter-spacing: -0.03em;
-  color: var(--white);
-  margin-bottom: 8px;
-  opacity: 0;
-  animation: fadeUp 0.7s 0.2s forwards;
-}
-
-.hero-name .cyan-word { color: var(--cyan); }
-
-.hero-role {
-  font-family: var(--font-display);
-  font-size: clamp(18px, 2.5vw, 26px);
-  font-weight: 300;
-  color: var(--slate);
-  margin-bottom: 28px;
-  opacity: 0;
-  animation: fadeUp 0.7s 0.3s forwards;
-}
-
-.hero-bio {
-  font-size: 15px;
-  color: var(--slate);
-  line-height: 1.75;
-  max-width: 560px;
-  margin-bottom: 36px;
-  opacity: 0;
-  animation: fadeUp 0.7s 0.4s forwards;
-}
-.hero-bio strong { color: var(--glacier); font-weight: 500; }
-
-.hero-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 40px;
-  opacity: 0;
-  animation: fadeUp 0.7s 0.5s forwards;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 500;
-  border: 1px solid var(--border);
-  color: var(--slate);
-  background: var(--cyan-dim);
-  transition: all var(--transition);
-}
-.pill:hover { border-color: var(--border-hover); color: var(--cyan); }
-.pill svg { width: 13px; height: 13px; opacity: 0.7; }
-
-.hero-actions {
-  display: flex;
-  gap: 12px;
-  opacity: 0;
-  animation: fadeUp 0.7s 0.6s forwards;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  background: var(--cyan);
-  color: var(--navy);
-  border: none;
-  border-radius: 10px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--transition);
-}
-.btn-primary:hover { background: #33DDFF; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,212,255,0.3); }
-
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  background: transparent;
-  color: var(--glacier);
-  border: 1px solid var(--border-hover);
-  border-radius: 10px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--transition);
-}
-.btn-outline:hover { background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
-
-.hero-stats {
-  position: absolute;
-  right: 80px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  opacity: 0;
-  animation: fadeLeft 0.8s 0.7s forwards;
-}
-
-.stat-card {
-  background: var(--navy-card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px 24px;
-  min-width: 160px;
-  transition: all var(--transition);
-}
-.stat-card:hover { border-color: var(--border-hover); transform: translateX(-4px); }
-
-.stat-number {
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 700;
-  color: var(--cyan);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-.stat-label {
-  font-size: 12px;
-  color: var(--slate);
-  font-weight: 400;
-}
-
-.social-links {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.social-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--navy-card);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  text-decoration: none;
-  color: var(--slate);
-  transition: all var(--transition);
-}
-.social-btn:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); transform: translateY(-2px); }
-.social-btn svg { width: 18px; height: 18px; }
-
-/* ── SCROLL INDICATOR ── */
-.scroll-indicator {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  color: var(--slate-dim);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0;
-  animation: fadeIn 1s 1.2s forwards;
-}
-.scroll-mouse {
-  width: 22px;
-  height: 34px;
-  border: 1.5px solid var(--slate-dim);
-  border-radius: 11px;
-  display: flex;
-  justify-content: center;
-  padding-top: 5px;
-}
-.scroll-dot {
-  width: 3px;
-  height: 6px;
-  background: var(--cyan);
-  border-radius: 2px;
-  animation: scrollDot 1.8s infinite;
-}
-
-/* ── MAIN CONTENT ── */
-#main {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 48px 80px;
-}
-
-/* ── TAB BAR ── */
-.tab-bar {
-  display: flex;
-  gap: 0;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 56px;
-  padding-top: 64px;
-  overflow-x: auto;
-}
-
-.content-tab {
-  padding: 14px 24px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--slate);
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all var(--transition);
-  position: relative;
-  bottom: -1px;
-}
-.content-tab:hover { color: var(--glacier); }
-.content-tab.active { color: var(--cyan); border-bottom-color: var(--cyan); font-weight: 500; }
-
-/* ── PAGE SECTIONS ── */
-.page-section { display: none; animation: fadeIn 0.35s ease; }
-.page-section.active { display: block; }
-
-/* ── SECTION HEADING ── */
-.section-heading {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  margin-bottom: 28px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.section-heading::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
-/* ── TIMELINE ── */
-.timeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 56px; }
-
-.tl-item {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 24px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--border);
-  transition: all var(--transition);
-}
-.tl-item:last-child { border-bottom: none; }
-.tl-item:hover .tl-body { transform: translateX(4px); }
-
-.tl-date {
-  font-size: 12px;
-  color: var(--slate-dim);
-  padding-top: 4px;
-  font-weight: 400;
-}
-
-.tl-body { transition: transform var(--transition); }
-
-.tl-title {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--glacier);
-  margin-bottom: 4px;
-  line-height: 1.3;
-}
-
-.tl-org {
-  font-size: 13px;
-  color: var(--cyan);
-  margin-bottom: 6px;
-  font-weight: 500;
-}
-
-.tl-desc {
-  font-size: 13px;
-  color: var(--slate);
-  line-height: 1.65;
-}
-
-.tl-badge {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 3px 10px;
-  border-radius: 100px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  background: rgba(0,212,255,0.12);
-  color: var(--cyan);
-  border: 1px solid rgba(0,212,255,0.25);
-}
-
-/* ── SKILLS ── */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-  margin-bottom: 56px;
-}
-
-.skill-card {
-  background: var(--navy-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 18px;
-  transition: all var(--transition);
-  cursor: default;
-}
-.skill-card:hover {
-  border-color: var(--border-hover);
-  background: var(--navy-hover);
-  transform: translateY(-2px);
-}
-
-.skill-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.skill-name {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--glacier);
-}
-
-.skill-pct {
-  font-size: 12px;
-  color: var(--cyan);
-  font-weight: 500;
-}
-
-.skill-bar {
-  height: 3px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.skill-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--cyan), #0099BB);
-  border-radius: 2px;
-  width: 0;
-  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
-}
-
-/* ── PUBLICATIONS ── */
-.pub-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 56px; }
-
-.pub-card {
-  background: var(--navy-card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px 28px;
-  transition: all var(--transition);
-  position: relative;
-  overflow: hidden;
-}
-.pub-card::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: var(--cyan);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-.pub-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
-.pub-card:hover::before { opacity: 1; }
-
-.pub-journal {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  margin-bottom: 8px;
-}
-
-.pub-title {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--glacier);
-  margin-bottom: 10px;
-  line-height: 1.4;
-}
-
-.pub-authors {
-  font-size: 13px;
-  color: var(--slate);
-  margin-bottom: 12px;
-}
-
-.pub-doi {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--slate-dim);
-  text-decoration: none;
-  border: 1px solid var(--border);
-  padding: 4px 10px;
-  border-radius: 6px;
-  transition: all var(--transition);
-}
-.pub-doi:hover { color: var(--cyan); border-color: var(--border-hover); }
-.pub-doi svg { width: 12px; height: 12px; }
-
-.pub-in-prep {
-  opacity: 0.65;
-}
-.pub-prep-badge {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 3px 10px;
-  border-radius: 100px;
-  font-size: 11px;
-  font-weight: 600;
-  background: rgba(255,200,0,0.1);
-  color: #FFD700;
-  border: 1px solid rgba(255,200,0,0.25);
-}
-
-/* ── PROJECTS ── */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-  margin-bottom: 56px;
-}
-
-.project-card {
-  background: var(--navy-card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px 24px;
-  transition: all var(--transition);
-}
-.project-card:hover {
-  border-color: var(--border-hover);
-  background: var(--navy-hover);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-}
-
-.project-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  background: var(--cyan-dim);
-  padding: 3px 8px;
-  border-radius: 4px;
-  margin-bottom: 10px;
-}
-
-.project-title {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--glacier);
-  line-height: 1.4;
-  margin-bottom: 8px;
-}
-
-.project-desc {
-  font-size: 13px;
-  color: var(--slate);
-  line-height: 1.6;
-}
-
-/* ── CERTIFICATIONS ── */
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
-  margin-bottom: 56px;
-}
-
-.cert-card {
-  background: var(--navy-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 18px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  transition: all var(--transition);
-}
-.cert-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
-
-.cert-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--cyan-dim);
-  border: 1px solid rgba(0,212,255,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--cyan);
-}
-.cert-icon svg { width: 18px; height: 18px; }
-
-.cert-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--glacier);
-  margin-bottom: 3px;
-  line-height: 1.3;
-}
-.cert-issuer {
-  font-size: 12px;
-  color: var(--cyan);
-  margin-bottom: 2px;
-}
-.cert-year {
-  font-size: 11px;
-  color: var(--slate-dim);
-}
-
-/* ── HONORS ── */
-.honors-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 56px; }
-
-.honor-item {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 16px 20px;
-  background: var(--navy-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: all var(--transition);
-}
-.honor-item:hover { border-color: var(--border-hover); }
-
-.honor-star {
-  color: #FFD700;
-  font-size: 18px;
-  margin-top: 1px;
-  flex-shrink: 0;
-}
-
-.honor-text {
-  font-size: 14px;
-  color: var(--glacier);
-  line-height: 1.5;
-}
-.honor-year {
-  font-size: 12px;
-  color: var(--slate-dim);
-  margin-top: 2px;
-}
-
-/* ── CONTACT ── */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  max-width: 640px;
-  margin-bottom: 56px;
-}
-
-.contact-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--navy-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 20px;
-  text-decoration: none;
-  transition: all var(--transition);
-}
-.contact-card:hover {
-  border-color: var(--border-hover);
-  background: var(--navy-hover);
-  transform: translateY(-2px);
-}
-
-.contact-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--cyan-dim);
-  border: 1px solid rgba(0,212,255,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--cyan);
-  flex-shrink: 0;
-}
-.contact-icon svg { width: 20px; height: 20px; }
-
-.contact-label {
-  font-size: 11px;
-  color: var(--slate-dim);
-  margin-bottom: 2px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 500;
-}
-.contact-value {
-  font-size: 13px;
-  color: var(--glacier);
-  font-weight: 500;
-}
-
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 48px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.footer-text { font-size: 13px; color: var(--slate-dim); }
-.footer-text span { color: var(--cyan); }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeLeft {
-  from { opacity: 0; transform: translateX(24px) translateY(-50%); }
-  to { opacity: 1; transform: translateX(0) translateY(-50%); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes scrollDot {
-  0% { transform: translateY(0); opacity: 1; }
-  80% { transform: translateY(12px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 900px) {
-  nav { padding: 0 20px; }
-  .nav-tabs { display: none; }
-  #hero { padding: 100px 24px 80px; }
-  .hero-stats { display: none; }
-  #main { padding: 0 24px 60px; }
-  .contact-grid { grid-template-columns: 1fr; }
-  footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  #wave-canvas { display: none; }
-}
+:root{--navy:#0B1929;--navy-mid:#122236;--navy-card:#1A3248;--navy-hover:#1E3A55;--cyan:#00D4FF;--cyan-dim:rgba(0,212,255,0.10);--border:rgba(0,212,255,0.13);--border-h:rgba(0,212,255,0.38);--glacier:#E8F4F8;--slate:#7FA8C0;--slate-d:#4A7A96;--fd:'Space Grotesk',sans-serif;--fb:'Inter',sans-serif;--ease:cubic-bezier(0.4,0,0.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--glacier);font-family:var(--fb);font-size:15px;line-height:1.7;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--slate-d);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:rgba(11,25,41,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background 0.3s}
+.nav-logo{font-family:var(--fd);font-size:17px;font-weight:600;letter-spacing:-0.02em;color:#fff;cursor:pointer}
+.nav-logo span{color:var(--cyan)}
+.nav-tabs{display:flex;gap:2px}
+.nav-tab{padding:7px 15px;border-radius:8px;font-size:13px;color:var(--slate);background:none;border:none;cursor:pointer;transition:all 0.2s var(--ease)}
+.nav-tab:hover{color:var(--glacier);background:var(--cyan-dim)}
+.nav-tab.active{color:var(--cyan);background:var(--cyan-dim);font-weight:500}
+.nav-cv{padding:8px 18px;background:var(--cyan);color:var(--navy);border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s}
+.nav-cv:hover{background:#33DDFF;transform:translateY(-1px)}
+
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 48px 80px;overflow:hidden}
+#wave-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0.32;pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:center;max-width:1100px;margin:0 auto;width:100%}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;opacity:0;animation:fadeUp 0.7s 0.1s forwards}
+.hero-eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--cyan)}
+h1.hero-name{font-family:var(--fd);font-size:clamp(42px,5.5vw,70px);font-weight:700;line-height:1.0;letter-spacing:-0.03em;color:#fff;margin-bottom:10px;opacity:0;animation:fadeUp 0.7s 0.2s forwards}
+h1.hero-name .cy{color:var(--cyan)}
+.hero-role{font-family:var(--fd);font-size:clamp(15px,2vw,21px);font-weight:300;color:var(--slate);margin-bottom:20px;opacity:0;animation:fadeUp 0.7s 0.3s forwards}
+.hero-bio{font-size:14px;color:var(--slate);line-height:1.8;max-width:520px;margin-bottom:28px;opacity:0;animation:fadeUp 0.7s 0.4s forwards}
+.hero-bio strong{color:var(--glacier);font-weight:500}
+.hero-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:30px;opacity:0;animation:fadeUp 0.7s 0.5s forwards}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:100px;font-size:12px;border:1px solid var(--border);color:var(--slate);background:var(--cyan-dim);transition:all 0.2s}
+.pill:hover{border-color:var(--border-h);color:var(--cyan)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.7s 0.6s forwards}
+.btn-p{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;background:var(--cyan);color:var(--navy);border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-p:hover{background:#33DDFF;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,0.28)}
+.btn-o{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;background:transparent;color:var(--glacier);border:1px solid var(--border-h);border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-o:hover{background:var(--cyan-dim);border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+
+.hero-right{display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;animation:fadeLeft 0.8s 0.6s forwards}
+.profile-placeholder{width:180px;height:180px;border-radius:50%;border:2px dashed var(--border-h);background:var(--navy-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--slate-d);font-size:11px;text-align:center;line-height:1.4}
+.profile-img{width:180px;height:180px;border-radius:50%;border:2px solid var(--border-h);object-fit:cover;display:block}
+.social-row{display:flex;gap:8px}
+.soc{width:36px;height:36px;border-radius:8px;background:var(--navy-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;color:var(--slate);transition:all 0.2s}
+.soc:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);transform:translateY(-2px)}
+.soc svg{width:16px;height:16px}
+.stat-stack{display:flex;flex-direction:column;gap:8px;width:100%}
+.stat-card{background:var(--navy-card);border:1px solid var(--border);border-radius:11px;padding:12px 16px;display:flex;align-items:center;gap:12px;transition:all 0.2s}
+.stat-card:hover{border-color:var(--border-h);transform:translateX(-3px)}
+.stat-num{font-family:var(--fd);font-size:24px;font-weight:700;color:var(--cyan);line-height:1;min-width:40px}
+.stat-lbl{font-size:11px;color:var(--slate)}
+
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--slate-d);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;opacity:0;animation:fadeIn 1s 1.3s forwards}
+.scroll-mouse{width:20px;height:30px;border:1.5px solid var(--slate-d);border-radius:10px;display:flex;justify-content:center;padding-top:4px}
+.scroll-dot{width:3px;height:5px;background:var(--cyan);border-radius:2px;animation:scrollDot 1.8s infinite}
+
+#main{max-width:1100px;margin:0 auto;padding:0 48px 80px}
+.page-section{display:none;padding-top:72px;animation:fadeIn 0.3s ease}
+.page-section.active{display:block}
+.sh{font-family:var(--fd);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.sh::after{content:'';flex:1;height:1px;background:var(--border)}
+.sb{margin-bottom:48px}
+
+.timeline{display:flex;flex-direction:column}
+.tl{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);transition:all 0.2s}
+.tl:last-child{border-bottom:none}
+.tl:hover .tl-b{transform:translateX(4px)}
+.tl-d{font-size:12px;color:var(--slate-d);padding-top:3px}
+.tl-b{transition:transform 0.2s}
+.tl-t{font-family:var(--fd);font-size:16px;font-weight:600;color:var(--glacier);margin-bottom:3px;line-height:1.3}
+.tl-o{font-size:13px;color:var(--cyan);margin-bottom:5px;font-weight:500}
+.tl-p{font-size:13px;color:var(--slate);line-height:1.65}
+.badge{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,212,255,0.22)}
+.badge-y{background:rgba(255,200,0,0.08);color:#FFD700;border-color:rgba(255,200,0,0.22)}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}
+.sk{background:var(--navy-card);border:1px solid var(--border);border-radius:10px;padding:13px 15px;transition:all 0.2s}
+.sk:hover{border-color:var(--border-h);background:var(--navy-hover);transform:translateY(-2px)}
+.sk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sk-n{font-family:var(--fd);font-size:13px;font-weight:600;color:var(--glacier)}
+.sk-p{font-size:11px;color:var(--cyan);font-weight:500}
+.sk-bar{height:3px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden}
+.sk-fill{height:100%;background:linear-gradient(90deg,var(--cyan),#0099BB);border-radius:2px;width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+
+.pub-list{display:flex;flex-direction:column;gap:12px}
+.pub{background:var(--navy-card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;position:relative;overflow:hidden;transition:all 0.2s}
+.pub::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan);opacity:0;transition:opacity 0.2s}
+.pub:hover{border-color:var(--border-h);transform:translateY(-2px)}
+.pub:hover::before{opacity:1}
+.pub-j{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.pub-t{font-family:var(--fd);font-size:15px;font-weight:600;color:var(--glacier);margin-bottom:7px;line-height:1.4}
+.pub-a{font-size:13px;color:var(--slate);margin-bottom:10px}
+.pub-doi{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--slate-d);text-decoration:none;border:1px solid var(--border);padding:3px 8px;border-radius:5px;transition:all 0.2s}
+.pub-doi:hover{color:var(--cyan);border-color:var(--border-h)}
+.pub-doi svg{width:11px;height:11px}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:13px}
+.proj{background:var(--navy-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.2s}
+.proj:hover{border-color:var(--border-h);transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,0.26)}
+.proj-thumb{width:100%;height:136px;background:var(--navy-mid);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--slate-d);font-size:11px;text-align:center;border-bottom:1px solid var(--border);padding:0 12px;line-height:1.4}
+.proj-thumb svg{opacity:0.28}
+.proj-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.proj-body{padding:14px 16px}
+.proj-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);background:var(--cyan-dim);padding:2px 7px;border-radius:4px;margin-bottom:7px}
+.proj-t{font-family:var(--fd);font-size:14px;font-weight:600;color:var(--glacier);line-height:1.4;margin-bottom:5px}
+.proj-d{font-size:12px;color:var(--slate);line-height:1.6}
+
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:9px}
+.cert{background:var(--navy-card);border:1px solid var(--border);border-radius:10px;padding:13px 15px;display:flex;gap:11px;align-items:flex-start;transition:all 0.2s}
+.cert:hover{border-color:var(--border-h);transform:translateY(-2px)}
+.cert-ic{width:32px;height:32px;border-radius:7px;background:var(--cyan-dim);border:1px solid rgba(0,212,255,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--cyan)}
+.cert-ic svg{width:15px;height:15px}
+.cert-n{font-size:12px;font-weight:600;color:var(--glacier);margin-bottom:2px;line-height:1.3}
+.cert-is{font-size:11px;color:var(--cyan);margin-bottom:1px}
+.cert-y{font-size:11px;color:var(--slate-d)}
+
+.hon-list{display:flex;flex-direction:column;gap:9px}
+.hon{display:flex;gap:13px;align-items:flex-start;padding:13px 16px;background:var(--navy-card);border:1px solid var(--border);border-radius:10px;transition:all 0.2s}
+.hon:hover{border-color:var(--border-h)}
+.hon-star{color:#FFD700;font-size:15px;margin-top:2px;flex-shrink:0}
+.hon-t{font-size:13px;color:var(--glacier);line-height:1.5}
+.hon-y{font-size:11px;color:var(--slate-d);margin-top:2px}
+
+.con-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:11px;max-width:580px}
+.con{display:flex;align-items:center;gap:12px;background:var(--navy-card);border:1px solid var(--border);border-radius:10px;padding:13px 16px;text-decoration:none;transition:all 0.2s}
+.con:hover{border-color:var(--border-h);background:var(--navy-hover);transform:translateY(-2px)}
+.con-ic{width:36px;height:36px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,212,255,0.18);display:flex;align-items:center;justify-content:center;color:var(--cyan);flex-shrink:0}
+.con-ic svg{width:17px;height:17px}
+.con-l{font-size:10px;color:var(--slate-d);margin-bottom:1px;text-transform:uppercase;letter-spacing:0.08em;font-weight:500}
+.con-v{font-size:13px;color:var(--glacier);font-weight:500}
+
+footer{border-top:1px solid var(--border);padding:26px 48px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+.ft{font-size:12px;color:var(--slate-d)}
+.ft span{color:var(--cyan)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scrollDot{0%{transform:translateY(0);opacity:1}80%{transform:translateY(11px);opacity:0}100%{transform:translateY(0);opacity:0}}
+
+@media(max-width:900px){nav{padding:0 20px}.nav-tabs{display:none}#hero{padding:100px 24px 80px}.hero-inner{grid-template-columns:1fr}.hero-right{display:none}#main{padding:0 24px 60px}footer{padding:24px;flex-direction:column;gap:8px;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}#wave-canvas{display:none}}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">R.<span>Davarpanah</span></div>
+<nav id="topnav">
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">R.<span>Davarpanah</span></div>
   <div class="nav-tabs">
-    <button class="nav-tab active" onclick="setTab('about', this)">About</button>
-    <button class="nav-tab" onclick="setTab('experience', this)">Experience</button>
-    <button class="nav-tab" onclick="setTab('publications', this)">Publications</button>
-    <button class="nav-tab" onclick="setTab('projects', this)">Projects</button>
-    <button class="nav-tab" onclick="setTab('skills', this)">Skills</button>
-    <button class="nav-tab" onclick="setTab('contact', this)">Contact</button>
+    <button class="nav-tab active"      onclick="go('about',this)">About</button>
+    <button class="nav-tab"             onclick="go('experience',this)">Experience</button>
+    <button class="nav-tab"             onclick="go('publications',this)">Publications</button>
+    <button class="nav-tab"             onclick="go('projects',this)">Projects</button>
+    <button class="nav-tab"             onclick="go('skills',this)">Skills</button>
+    <button class="nav-tab"             onclick="go('contact',this)">Contact</button>
   </div>
   <a href="https://drive.google.com/file/d/1mt-43J5JvXJX70qqcLWwK5xADAyFxdm6/view" target="_blank" class="nav-cv">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
     Download CV
   </a>
 </nav>
 
-<!-- HERO -->
 <section id="hero">
   <canvas id="wave-canvas"></canvas>
-  <div class="hero-bg-grid"></div>
-
-  <div class="hero-content">
-    <div class="hero-eyebrow">Environmental Researcher</div>
-    <h1 class="hero-name">Rouhollah<br><span class="cyan-word">Davarpanah</span></h1>
-    <p class="hero-role">Hydrology · Water Resources · Climate Modeling</p>
-    <p class="hero-bio">
-      PhD candidate at <strong>Warsaw University of Life Sciences (SGGW)</strong>, developing the SWAT+ model to address uncertainties in hydrological modeling. Passionate about <strong>water-energy-food-ecosystem nexus</strong> and climate change impact assessment.
-    </p>
-    <div class="hero-pills">
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Warsaw, Poland
-      </span>
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
-        GMT+1
-      </span>
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.69A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92"/></svg>
-        IELTS 6.5
-      </span>
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        SWAT+ Modeling
-      </span>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Environmental Researcher · PhD Candidate</div>
+      <h1 class="hero-name">Rouhollah<br><span class="cy">Davarpanah</span></h1>
+      <p class="hero-role">Hydrology · Water Resources · Climate Modeling</p>
+      <p class="hero-bio">PhD candidate at <strong>Warsaw University of Life Sciences (SGGW)</strong>, developing the SWAT+ model to address uncertainties in hydrological modeling. Focused on <strong>water–energy–food–ecosystem nexus</strong> and climate change impact assessment.</p>
+      <div class="hero-pills">
+        <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Warsaw, Poland</span>
+        <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.69A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92"/></svg>IELTS 6.5</span>
+        <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>SWAT+ Modeling</span>
+        <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>GMT+1</span>
+      </div>
+      <div class="hero-actions">
+        <a href="https://drive.google.com/file/d/1mt-43J5JvXJX70qqcLWwK5xADAyFxdm6/view" target="_blank" class="btn-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CV</a>
+        <a href="https://linkedin.com/in/rouhollah-davarpanah" target="_blank" class="btn-o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      </div>
     </div>
-    <div class="hero-actions">
-      <a href="https://drive.google.com/file/d/1mt-43J5JvXJX70qqcLWwK5xADAyFxdm6/view" target="_blank" class="btn-primary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download CV
-      </a>
-      <a href="https://linkedin.com/in/rouhollah-davarpanah" target="_blank" class="btn-outline">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn Profile
-      </a>
-    </div>
-    <div class="social-links" style="opacity:0;animation:fadeUp 0.7s 0.75s forwards;">
-      <a href="mailto:davarpanah.rouhollah@gmail.com" class="social-btn" title="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      </a>
-      <a href="https://github.com/rouhollahdavarpanah" target="_blank" class="social-btn" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-      </a>
-      <a href="https://t.me/Sorush_Davar" target="_blank" class="social-btn" title="Telegram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
-      </a>
-      <a href="https://linkedin.com/in/rouhollah-davarpanah" target="_blank" class="social-btn" title="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      </a>
+    <div class="hero-right">
+      <!-- PROFILE PHOTO
+           When ready: remove the .profile-placeholder div below
+           and uncomment this line (put your photo in assets/images/):
+           <img src="assets/images/profile.jpg" alt="Rouhollah Davarpanah" class="profile-img">
+      -->
+      <div class="profile-placeholder">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile photo<br>assets/images/profile.jpg</span>
+      </div>
+      <div class="social-row">
+        <a href="mailto:davarpanah.rouhollah@gmail.com" class="soc" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        <a href="https://github.com/rouhollahdavarpanah" target="_blank" class="soc" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        <a href="https://t.me/Sorush_Davar" target="_blank" class="soc" title="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg></a>
+        <a href="https://linkedin.com/in/rouhollah-davarpanah" target="_blank" class="soc" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+      <div class="stat-stack">
+        <div class="stat-card"><div class="stat-num">10+</div><div class="stat-lbl">Years of research experience</div></div>
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">Peer-reviewed publications</div></div>
+        <div class="stat-card"><div class="stat-num">12+</div><div class="stat-lbl">Research & applied projects</div></div>
+      </div>
     </div>
   </div>
-
-  <div class="hero-stats">
-    <div class="stat-card">
-      <div class="stat-number">10+</div>
-      <div class="stat-label">Years of research<br>experience</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">3</div>
-      <div class="stat-label">Peer-reviewed<br>publications</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">12+</div>
-      <div class="stat-label">Research &amp;<br>applied projects</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">5</div>
-      <div class="stat-label">Academic<br>honors &amp; awards</div>
-    </div>
-  </div>
-
-  <div class="scroll-indicator">
-    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
-    <span>scroll</span>
-  </div>
+  <div class="scroll-hint"><div class="scroll-mouse"><div class="scroll-dot"></div></div><span>scroll</span></div>
 </section>
 
-<!-- MAIN CONTENT -->
 <div id="main">
-  <div class="tab-bar">
-    <button class="content-tab active" onclick="setSection('about', this)">About</button>
-    <button class="content-tab" onclick="setSection('experience', this)">Experience</button>
-    <button class="content-tab" onclick="setSection('publications', this)">Publications</button>
-    <button class="content-tab" onclick="setSection('projects', this)">Projects</button>
-    <button class="content-tab" onclick="setSection('skills', this)">Skills &amp; Tools</button>
-    <button class="content-tab" onclick="setSection('contact', this)">Contact</button>
-  </div>
 
   <!-- ABOUT -->
   <div id="sec-about" class="page-section active">
-    <div class="section-heading">Education</div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-date">2023 – Present</div>
-        <div class="tl-body">
-          <div class="tl-title">PhD in Water Engineering &amp; Management</div>
-          <div class="tl-org">Warsaw University of Life Sciences (SGGW) · Poland</div>
-          <div class="tl-desc">Focused on developing the SWAT+ model to address uncertainties in hydrological modeling. Research covers climate change impacts, water balance simulation, and uncertainty quantification in large river basins.</div>
-          <span class="tl-badge">In Progress</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2014 – 2018</div>
-        <div class="tl-body">
-          <div class="tl-title">M.Sc. in Water Engineering and Management</div>
-          <div class="tl-org">Tarbiat Modares University · Tehran, Iran</div>
-          <div class="tl-desc">Water and Hydraulic Structures specialization. Thesis: Investigating the application of Artificial Neural Networks for modeling water productivity in irrigation networks using hydrodynamic models. Awarded full scholarship — ranked 9th nationally in the M.Sc. entrance exam.</div>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2010 – 2014</div>
-        <div class="tl-body">
-          <div class="tl-title">B.Sc. in Water Science and Engineering</div>
-          <div class="tl-org">Jahrom University · Shiraz, Iran</div>
-          <div class="tl-desc">Irrigation and Drainage specialization. Awarded full tuition scholarship — ranked in top 5% of the national B.Sc. entrance exam.</div>
-        </div>
+    <div class="sb">
+      <div class="sh">Education</div>
+      <div class="timeline">
+        <div class="tl"><div class="tl-d">2023 – Present</div><div class="tl-b"><div class="tl-t">PhD in Water Engineering & Management</div><div class="tl-o">Warsaw University of Life Sciences (SGGW) · Poland</div><div class="tl-p">Developing SWAT+ to address uncertainties in hydrological modeling. Research covers climate change impacts, water balance simulation, and uncertainty quantification in large river basins.</div><span class="badge">In Progress</span></div></div>
+        <div class="tl"><div class="tl-d">2014 – 2018</div><div class="tl-b"><div class="tl-t">M.Sc. in Water Engineering and Management</div><div class="tl-o">Tarbiat Modares University · Tehran, Iran</div><div class="tl-p">Water and Hydraulic Structures specialization. Thesis on ANN-based water productivity modeling. Full scholarship — ranked 9th nationally.</div></div></div>
+        <div class="tl"><div class="tl-d">2010 – 2014</div><div class="tl-b"><div class="tl-t">B.Sc. in Water Science and Engineering</div><div class="tl-o">Jahrom University · Shiraz, Iran</div><div class="tl-p">Irrigation and Drainage specialization. Full tuition scholarship — top 5% of the national entrance exam.</div></div></div>
       </div>
     </div>
-
-    <div class="section-heading">Honors &amp; Awards</div>
-    <div class="honors-list">
-      <div class="honor-item">
-        <div class="honor-star">★</div>
-        <div>
-          <div class="honor-text">Best research proposal — "Water Engineering and Environment" autumn school (fully funded, Iran Ministry of Energy)</div>
-          <div class="honor-year">2023</div>
-        </div>
-      </div>
-      <div class="honor-item">
-        <div class="honor-star">★</div>
-        <div>
-          <div class="honor-text">Winner of the election for the board of directors — Kimia Garden Town, Iran</div>
-          <div class="honor-year">2022</div>
-        </div>
-      </div>
-      <div class="honor-item">
-        <div class="honor-star">★</div>
-        <div>
-          <div class="honor-text">Rank 9 in the national M.Sc. entrance exam — full tuition scholarship, Tarbiat Modares University</div>
-          <div class="honor-year">2014</div>
-        </div>
-      </div>
-      <div class="honor-item">
-        <div class="honor-star">★</div>
-        <div>
-          <div class="honor-text">Design and construction of the largest sundial in Iran — Jahrom University</div>
-          <div class="honor-year">2013</div>
-        </div>
-      </div>
-      <div class="honor-item">
-        <div class="honor-star">★</div>
-        <div>
-          <div class="honor-text">Top 5% of the national B.Sc. entrance exam — full tuition scholarship, Jahrom University</div>
-          <div class="honor-year">2010</div>
-        </div>
+    <div class="sb">
+      <div class="sh">Honors & Awards</div>
+      <div class="hon-list">
+        <div class="hon"><div class="hon-star">★</div><div><div class="hon-t">Best research proposal — "Water Engineering and Environment" autumn school (fully funded, Iran Ministry of Energy)</div><div class="hon-y">2023</div></div></div>
+        <div class="hon"><div class="hon-star">★</div><div><div class="hon-t">Winner of the board of directors election — Kimia Garden Town, Iran</div><div class="hon-y">2022</div></div></div>
+        <div class="hon"><div class="hon-star">★</div><div><div class="hon-t">Rank 9 in national M.Sc. entrance exam — full scholarship, Tarbiat Modares University</div><div class="hon-y">2014</div></div></div>
+        <div class="hon"><div class="hon-star">★</div><div><div class="hon-t">Design & construction of the largest sundial in Iran — Jahrom University</div><div class="hon-y">2013</div></div></div>
+        <div class="hon"><div class="hon-star">★</div><div><div class="hon-t">Top 5% of national B.Sc. entrance exam — full scholarship, Jahrom University</div><div class="hon-y">2010</div></div></div>
       </div>
     </div>
   </div>
 
   <!-- EXPERIENCE -->
   <div id="sec-experience" class="page-section">
-    <div class="section-heading">Work Experience</div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-date">Jun 2022 – Present</div>
-        <div class="tl-body">
-          <div class="tl-title">Sustainability Consultant &amp; Financial Inspector</div>
-          <div class="tl-org">Cooperative Company of the Kimia Garden Town · Shiraz, Iran</div>
-          <div class="tl-desc">Water supply and demand management, sustainability action planning, and stakeholders' conflict resolution for a large cooperative residential development.</div>
-          <span class="tl-badge">Part-Time</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Sep 2022 – Present</div>
-        <div class="tl-body">
-          <div class="tl-title">Hydrologist, GIS Specialist &amp; Water Analyst</div>
-          <div class="tl-org">Arazist Parsian Mehr Consulting Engineers · Shiraz, Iran</div>
-          <div class="tl-desc">Hydrological and hydraulic modeling, urban stormwater management, GIS application in hydrology and decision-making, and hydrological report writing for consulting projects.</div>
-          <span class="tl-badge">Part-Time</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Feb 2019 – Present</div>
-        <div class="tl-body">
-          <div class="tl-title">Research Assistant</div>
-          <div class="tl-org">Drought Research Center, Shiraz University · Shiraz, Iran</div>
-          <div class="tl-desc">Research on best management practices in agricultural systems, Water-Energy-Food-Ecosystem nexus assessment, remote sensing applications, climate change impact assessment (CMIP6), hydrological and agricultural simulation and optimization, and evapotranspiration prediction.</div>
-          <span class="tl-badge">Part-Time</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Jan 2008 – Dec 2012</div>
-        <div class="tl-body">
-          <div class="tl-title">Farm Management Consultant</div>
-          <div class="tl-org">Shahed Agricultural Store · Shiraz, Iran</div>
-          <div class="tl-desc">Irrigation system design, irrigation scheduling, and management of water, seed, fertilizer, and pesticide resources for agricultural clients.</div>
-        </div>
+    <div class="sb">
+      <div class="sh">Work Experience</div>
+      <div class="timeline">
+        <div class="tl"><div class="tl-d">Jun 2022 – Present</div><div class="tl-b"><div class="tl-t">Sustainability Consultant & Financial Inspector</div><div class="tl-o">Cooperative Company of the Kimia Garden Town · Shiraz, Iran</div><div class="tl-p">Water supply and demand management, sustainability action planning, stakeholders' conflict resolution.</div><span class="badge">Part-Time</span></div></div>
+        <div class="tl"><div class="tl-d">Sep 2022 – Present</div><div class="tl-b"><div class="tl-t">Hydrologist, GIS Specialist & Water Analyst</div><div class="tl-o">Arazist Parsian Mehr Consulting Engineers · Shiraz, Iran</div><div class="tl-p">Hydrological and hydraulic modeling, urban stormwater management, GIS applications in hydrology and decision-making, hydrological report writing.</div><span class="badge">Part-Time</span></div></div>
+        <div class="tl"><div class="tl-d">Feb 2019 – Present</div><div class="tl-b"><div class="tl-t">Research Assistant</div><div class="tl-o">Drought Research Center, Shiraz University · Shiraz, Iran</div><div class="tl-p">Water-Energy-Food-Ecosystem nexus assessment, remote sensing applications, climate change impact assessment (CMIP6), hydrological simulation and optimization, evapotranspiration prediction.</div><span class="badge">Part-Time</span></div></div>
+        <div class="tl"><div class="tl-d">Jan 2008 – Dec 2012</div><div class="tl-b"><div class="tl-t">Farm Management Consultant</div><div class="tl-o">Shahed Agricultural Store · Shiraz, Iran</div><div class="tl-p">Irrigation system design, irrigation scheduling, water, seed, fertilizer and pesticide management.</div></div></div>
       </div>
     </div>
   </div>
 
   <!-- PUBLICATIONS -->
   <div id="sec-publications" class="page-section">
-    <div class="section-heading">Journal Articles</div>
-    <div class="pub-list">
-      <div class="pub-card">
-        <div class="pub-journal">Journal of Hydrology · 2021 · IF: 6.7</div>
-        <div class="pub-title">Modeling the effects of irrigation management scenarios on winter wheat yield and water use indicators in response to climate variations and water delivery systems</div>
-        <div class="pub-authors">Davarpanah, R., &amp; Ahmadi, S. H. (2021) · Vol. 598, p. 126269</div>
-        <a href="https://doi.org/10.1016/j.jhydrol.2021.126269" target="_blank" class="pub-doi">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          doi:10.1016/j.jhydrol.2021.126269
-        </a>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-journal">Earth Science Informatics · 2024</div>
-        <div class="pub-title">Evaluation of total dissolved solids in rivers by improved neuro fuzzy approaches using metaheuristic algorithms</div>
-        <div class="pub-authors">Jannatkhah, M., Davarpanah, R., Fakouri, B., Kisi, O. (2024)</div>
-        <a href="https://doi.org/10.1007/s12145-024-01220-x" target="_blank" class="pub-doi">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          doi:10.1007/s12145-024-01220-x
-        </a>
-      </div>
-
-      <div class="pub-card pub-in-prep">
-        <div class="pub-journal">In Preparation · 2024–2025</div>
-        <div class="pub-title">Applying Water-Food-Energy Nexus in a multi-stakeholder basin with an ascending demand under climate change</div>
-        <div class="pub-authors">Davarpanah, R., Ahmadi, S. H. (2024)</div>
-        <span class="pub-prep-badge">In Preparation</span>
+    <div class="sb">
+      <div class="sh">Journal Articles</div>
+      <div class="pub-list">
+        <div class="pub"><div class="pub-j">Journal of Hydrology · 2021 · IF 6.7</div><div class="pub-t">Modeling the effects of irrigation management scenarios on winter wheat yield and water use indicators in response to climate variations and water delivery systems</div><div class="pub-a">Davarpanah, R., & Ahmadi, S. H. (2021) · Vol. 598, 126269</div><a href="https://doi.org/10.1016/j.jhydrol.2021.126269" target="_blank" class="pub-doi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>doi:10.1016/j.jhydrol.2021.126269</a></div>
+        <div class="pub"><div class="pub-j">Earth Science Informatics · 2024</div><div class="pub-t">Evaluation of total dissolved solids in rivers by improved neuro fuzzy approaches using metaheuristic algorithms</div><div class="pub-a">Jannatkhah, M., Davarpanah, R., Fakouri, B., Kisi, O. (2024)</div><a href="https://doi.org/10.1007/s12145-024-01220-x" target="_blank" class="pub-doi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>doi:10.1007/s12145-024-01220-x</a></div>
+        <div class="pub" style="opacity:0.7"><div class="pub-j">In Preparation · 2024–2025</div><div class="pub-t">Applying Water-Food-Energy Nexus in a multi-stakeholder basin with an ascending demand under climate change</div><div class="pub-a">Davarpanah, R., Ahmadi, S. H. (2024)</div><span class="badge badge-y">In Preparation</span></div>
       </div>
     </div>
   </div>
 
   <!-- PROJECTS -->
   <div id="sec-projects" class="page-section">
-    <div class="section-heading">Research Projects</div>
-    <div class="projects-grid">
-      <div class="project-card">
-        <span class="project-tag">Hydraulics</span>
-        <div class="project-title">ANN for Water Productivity Modeling in Irrigation Networks</div>
-        <div class="project-desc">M.Sc. thesis — investigating approximate Artificial Neural Network methods for water productivity modeling using hydrodynamic models.</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Hydrology</span>
-        <div class="project-title">Rainfall-Runoff Simulation — Karkheh River Basin</div>
-        <div class="project-desc">Rainfall-runoff simulation using Artificial Neural Networks applied to one of Iran's largest river basins.</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Climatology</span>
-        <div class="project-title">Lars-WG vs CMHyd for Future Climate Projection</div>
-        <div class="project-desc">Comparative study of two stochastic weather generators for downscaling and projecting future climate data.</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Hydrology</span>
-        <div class="project-title">IHACRES Model — Hamoon Jazmourian Basin</div>
-        <div class="project-desc">Calibration and application of the IHACRES model to assess climate change impacts on water availability in an endorheic basin.</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Hydrogeology</span>
-        <div class="project-title">SWAT Model under CMIP6 — Gharesu Basin</div>
-        <div class="project-desc">Assessing the impact of climate and land cover change on hydrological regime using SWAT under multiple CMIP6 climate scenarios.</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Hydrology</span>
-        <div class="project-title">WEAP Optimization — Karkheh Multi-Stakeholder Basin</div>
-        <div class="project-desc">Optimization of water allocation in a multi-stakeholder basin under climate change scenarios using the WEAP model.</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Hydrology</span>
-        <div class="project-title">IDF Curves under Climate Change — Qom-roud</div>
-        <div class="project-desc">Extraction of Intensity-Duration-Frequency curves under future climate scenarios for the Qom-roud basin.</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Urban Hydrology</span>
-        <div class="project-title">SWMM Urban Stormwater Management</div>
-        <div class="project-desc">Stormwater management of an urban catchment using SWMM for identifying best management practices (BMPs).</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Hydraulics</span>
-        <div class="project-title">Flood Vulnerability Mapping — Dez River</div>
-        <div class="project-desc">Flood vulnerability mapping using HEC-RAS and ArcGIS for the Dez River floodplain.</div>
-      </div>
-      <div class="project-card">
-        <span class="project-tag">Remote Sensing</span>
-        <div class="project-title">Crop Mapping with ML — South-Karkheh Subbasin</div>
-        <div class="project-desc">Machine learning-based crop type mapping of the South-Karkheh Subbasin using R and satellite remote sensing data.</div>
+    <div class="sb">
+      <div class="sh">Research Projects</div>
+      <div class="proj-grid">
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- To add image: remove the svg+span below and uncomment the img tag -->
+            <!-- <img src="assets/images/project-ann.jpg" alt="ANN project"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span>assets/images/project-ann.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Hydraulics</span><div class="proj-t">ANN for Water Productivity Modeling in Irrigation Networks</div><div class="proj-d">M.Sc. thesis — ANN methods for water productivity modeling using hydrodynamic models.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-karkheh.jpg" alt="Karkheh"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>assets/images/project-karkheh.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Hydrology</span><div class="proj-t">Rainfall-Runoff Simulation — Karkheh River Basin</div><div class="proj-d">ANN-based rainfall-runoff simulation for one of Iran's largest river basins.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-climate.jpg" alt="Climate"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span>assets/images/project-climate.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Climatology</span><div class="proj-t">Lars-WG vs CMHyd for Future Climate Projection</div><div class="proj-d">Comparative study of stochastic weather generators for downscaling future climate data.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-ihacres.jpg" alt="IHACRES"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            <span>assets/images/project-ihacres.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Hydrology</span><div class="proj-t">IHACRES Model — Hamoon Jazmourian Basin</div><div class="proj-d">Climate change impact on water availability in an endorheic basin.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-swat.jpg" alt="SWAT"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+            <span>assets/images/project-swat.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Hydrogeology</span><div class="proj-t">SWAT Model under CMIP6 — Gharesu Basin</div><div class="proj-d">Climate and land cover change impacts on hydrological regime under CMIP6 scenarios.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-weap.jpg" alt="WEAP"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+            <span>assets/images/project-weap.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Hydrology</span><div class="proj-t">WEAP Water Allocation — Karkheh Multi-Stakeholder Basin</div><div class="proj-d">Optimization of water allocation under climate change scenarios using WEAP.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-idf.jpg" alt="IDF"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+            <span>assets/images/project-idf.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Hydrology</span><div class="proj-t">IDF Curves under Climate Change — Qom-roud Basin</div><div class="proj-d">Intensity-Duration-Frequency curves under future climate scenarios.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-swmm.jpg" alt="SWMM"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            <span>assets/images/project-swmm.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Urban Hydrology</span><div class="proj-t">SWMM Urban Stormwater Management</div><div class="proj-d">Stormwater management using SWMM for identifying best management practices.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-hecras.jpg" alt="HEC-RAS"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>assets/images/project-hecras.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Hydraulics</span><div class="proj-t">Flood Vulnerability Mapping — Dez River</div><div class="proj-d">Flood vulnerability mapping using HEC-RAS and ArcGIS for the Dez River floodplain.</div></div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-thumb">
+            <!-- <img src="assets/images/project-rs.jpg" alt="Remote Sensing"> -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>assets/images/project-rs.jpg</span>
+          </div>
+          <div class="proj-body"><span class="proj-tag">Remote Sensing</span><div class="proj-t">Crop Mapping with ML — South-Karkheh Subbasin</div><div class="proj-d">Machine learning crop type mapping using R and satellite remote sensing data.</div></div>
+        </div>
+
       </div>
     </div>
   </div>
 
   <!-- SKILLS -->
   <div id="sec-skills" class="page-section">
-    <div class="section-heading">Technical Proficiency</div>
-    <div class="skills-grid" id="skills-grid">
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">SWAT+</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-width="95"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">Python</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">ArcGIS</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">R</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">Google Earth Engine</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">WEAP</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-width="82"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">HEC-RAS</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-width="78"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">HEC-HMS</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">MATLAB</span><span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-fill" data-width="72"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">SWMM</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">Aquacrop</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
-      <div class="skill-card"><div class="skill-top"><span class="skill-name">MODFLOW</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-width="65"></div></div></div>
+    <div class="sb">
+      <div class="sh">Technical Proficiency</div>
+      <div class="skills-grid">
+        <div class="sk"><div class="sk-top"><span class="sk-n">SWAT+</span><span class="sk-p">95%</span></div><div class="sk-bar"><div class="sk-fill" data-w="95"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">ArcGIS</span><span class="sk-p">90%</span></div><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">Python</span><span class="sk-p">88%</span></div><div class="sk-bar"><div class="sk-fill" data-w="88"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">R</span><span class="sk-p">85%</span></div><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">WEAP</span><span class="sk-p">82%</span></div><div class="sk-bar"><div class="sk-fill" data-w="82"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">Google Earth Engine</span><span class="sk-p">80%</span></div><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">HEC-RAS</span><span class="sk-p">78%</span></div><div class="sk-bar"><div class="sk-fill" data-w="78"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">HEC-HMS</span><span class="sk-p">75%</span></div><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">Aquacrop</span><span class="sk-p">75%</span></div><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">MATLAB</span><span class="sk-p">72%</span></div><div class="sk-bar"><div class="sk-fill" data-w="72"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">SWMM</span><span class="sk-p">70%</span></div><div class="sk-bar"><div class="sk-fill" data-w="70"></div></div></div>
+        <div class="sk"><div class="sk-top"><span class="sk-n">MODFLOW</span><span class="sk-p">65%</span></div><div class="sk-bar"><div class="sk-fill" data-w="65"></div></div></div>
+      </div>
     </div>
-
-    <div class="section-heading">Certifications</div>
-    <div class="cert-grid">
-      <div class="cert-card">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div>
-          <div class="cert-name">Water Resources Management and Policy</div>
-          <div class="cert-issuer">Coursera</div>
-          <div class="cert-year">2021 · MX3B927JT2Z7</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div>
-          <div class="cert-name">Data Analysis with R Programming</div>
-          <div class="cert-issuer">Google / Coursera</div>
-          <div class="cert-year">2023 · PQR4UZKCAQ8G</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div>
-          <div class="cert-name">Python Programming in Meteorology</div>
-          <div class="cert-issuer">Iranian National Geophysical Society</div>
-          <div class="cert-year">2023</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div>
-          <div class="cert-name">Machine Learning Methods in Python</div>
-          <div class="cert-issuer">Iranian National Geophysical Society</div>
-          <div class="cert-year">2023</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div>
-          <div class="cert-name">Integrated Drought Management &amp; Early Warning</div>
-          <div class="cert-issuer">Cap-Net</div>
-          <div class="cert-year">2023</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div>
-          <div class="cert-name">Sustainable Urban Water Systems</div>
-          <div class="cert-issuer">Coursera</div>
-          <div class="cert-year">2023 · U3V6MW7PBRFZ</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div>
-          <div class="cert-name">Water Productivity in Practice</div>
-          <div class="cert-issuer">IHE Delft</div>
-          <div class="cert-year">2023</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div>
-          <div class="cert-name">SDG 6.5.1 IWRM Action Planning</div>
-          <div class="cert-issuer">Cap-Net</div>
-          <div class="cert-year">2022</div>
-        </div>
+    <div class="sb">
+      <div class="sh">Certifications</div>
+      <div class="cert-grid">
+        <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="cert-n">Water Resources Management and Policy</div><div class="cert-is">Coursera</div><div class="cert-y">2021</div></div></div>
+        <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="cert-n">Data Analysis with R Programming</div><div class="cert-is">Google / Coursera</div><div class="cert-y">2023</div></div></div>
+        <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="cert-n">Python Programming in Meteorology</div><div class="cert-is">Iranian National Geophysical Society</div><div class="cert-y">2023</div></div></div>
+        <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="cert-n">Machine Learning Methods in Python</div><div class="cert-is">Iranian National Geophysical Society</div><div class="cert-y">2023</div></div></div>
+        <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="cert-n">Integrated Drought Management & Early Warning</div><div class="cert-is">Cap-Net</div><div class="cert-y">2023</div></div></div>
+        <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="cert-n">Sustainable Urban Water Systems</div><div class="cert-is">Coursera</div><div class="cert-y">2023</div></div></div>
+        <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="cert-n">Water Productivity in Practice</div><div class="cert-is">IHE Delft</div><div class="cert-y">2023</div></div></div>
+        <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="cert-n">SDG 6.5.1 IWRM Action Planning</div><div class="cert-is">Cap-Net</div><div class="cert-y">2022</div></div></div>
       </div>
     </div>
   </div>
 
   <!-- CONTACT -->
   <div id="sec-contact" class="page-section">
-    <div class="section-heading">Get in Touch</div>
-    <div class="contact-grid">
-      <a href="mailto:davarpanah.rouhollah@gmail.com" class="contact-card">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </div>
-        <div>
-          <div class="contact-label">Primary Email</div>
-          <div class="contact-value">davarpanah.rouhollah@gmail.com</div>
-        </div>
-      </a>
-      <a href="mailto:rouhollah.davarpanah@modares.ac.ir" class="contact-card">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </div>
-        <div>
-          <div class="contact-label">Academic Email</div>
-          <div class="contact-value">rouhollah.davarpanah@modares.ac.ir</div>
-        </div>
-      </a>
-      <a href="https://linkedin.com/in/rouhollah-davarpanah" target="_blank" class="contact-card">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        </div>
-        <div>
-          <div class="contact-label">LinkedIn</div>
-          <div class="contact-value">rouhollah-davarpanah</div>
-        </div>
-      </a>
-      <a href="https://github.com/rouhollahdavarpanah" target="_blank" class="contact-card">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-        </div>
-        <div>
-          <div class="contact-label">GitHub</div>
-          <div class="contact-value">rouhollahdavarpanah</div>
-        </div>
-      </a>
-      <a href="https://t.me/Sorush_Davar" target="_blank" class="contact-card">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
-        </div>
-        <div>
-          <div class="contact-label">Telegram</div>
-          <div class="contact-value">@Sorush_Davar</div>
-        </div>
-      </a>
-      <div class="contact-card" style="cursor:default">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <div>
-          <div class="contact-label">Location</div>
-          <div class="contact-value">Warsaw, Poland (GMT+1)</div>
-        </div>
+    <div class="sb">
+      <div class="sh">Get in Touch</div>
+      <div class="con-grid">
+        <a href="mailto:davarpanah.rouhollah@gmail.com" class="con"><div class="con-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="con-l">Primary Email</div><div class="con-v">davarpanah.rouhollah@gmail.com</div></div></a>
+        <a href="mailto:rouhollah.davarpanah@modares.ac.ir" class="con"><div class="con-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="con-l">Academic Email</div><div class="con-v">rouhollah.davarpanah@modares.ac.ir</div></div></a>
+        <a href="https://linkedin.com/in/rouhollah-davarpanah" target="_blank" class="con"><div class="con-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><div><div class="con-l">LinkedIn</div><div class="con-v">rouhollah-davarpanah</div></div></a>
+        <a href="https://github.com/rouhollahdavarpanah" target="_blank" class="con"><div class="con-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div><div><div class="con-l">GitHub</div><div class="con-v">rouhollahdavarpanah</div></div></a>
+        <a href="https://t.me/Sorush_Davar" target="_blank" class="con"><div class="con-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg></div><div><div class="con-l">Telegram</div><div class="con-v">@Sorush_Davar</div></div></a>
+        <div class="con" style="cursor:default"><div class="con-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="con-l">Location</div><div class="con-v">Warsaw, Poland (GMT+1)</div></div></div>
       </div>
     </div>
   </div>
+
 </div>
 
-<!-- FOOTER -->
 <footer>
-  <span class="footer-text">© 2025 <span>Rouhollah Davarpanah</span> · Built from scratch · All rights reserved</span>
-  <span class="footer-text">Warsaw, Poland · <span>rouhollahdavarpanah.github.io</span></span>
+  <span class="ft">© 2025 <span>Rouhollah Davarpanah</span> · All rights reserved</span>
+  <span class="ft"><span>rouhollahdavarpanah.github.io</span></span>
 </footer>
 
 <script>
-// ── WAVE CANVAS ──
 (function(){
-  const canvas = document.getElementById('wave-canvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, t = 0;
-
-  function resize(){
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  function draw(){
-    ctx.clearRect(0, 0, W, H);
-    const waves = [
-      { amp: 60, freq: 0.008, speed: 0.012, y: H * 0.55, alpha: 0.5 },
-      { amp: 40, freq: 0.012, speed: 0.018, y: H * 0.62, alpha: 0.35 },
-      { amp: 80, freq: 0.005, speed: 0.008, y: H * 0.70, alpha: 0.25 },
-    ];
-    waves.forEach(w => {
-      ctx.beginPath();
-      ctx.moveTo(0, H);
-      for(let x = 0; x <= W; x += 4){
-        const y = w.y + Math.sin(x * w.freq + t * w.speed) * w.amp;
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      const grad = ctx.createLinearGradient(0, w.y - w.amp, 0, H);
-      grad.addColorStop(0, `rgba(0,212,255,${w.alpha})`);
-      grad.addColorStop(1, `rgba(0,90,120,0)`);
-      ctx.fillStyle = grad;
-      ctx.fill();
+  const c=document.getElementById('wave-canvas'),ctx=c.getContext('2d');let t=0;
+  function r(){c.width=c.offsetWidth;c.height=c.offsetHeight}r();
+  window.addEventListener('resize',r);
+  function d(){
+    ctx.clearRect(0,0,c.width,c.height);
+    [{amp:55,freq:0.008,spd:0.012,y:c.height*0.56,a:0.5},{amp:35,freq:0.013,spd:0.017,y:c.height*0.63,a:0.3},{amp:70,freq:0.005,spd:0.008,y:c.height*0.70,a:0.18}].forEach(w=>{
+      ctx.beginPath();ctx.moveTo(0,c.height);
+      for(let x=0;x<=c.width;x+=4)ctx.lineTo(x,w.y+Math.sin(x*w.freq+t*w.spd)*w.amp);
+      ctx.lineTo(c.width,c.height);ctx.closePath();
+      const g=ctx.createLinearGradient(0,w.y-w.amp,0,c.height);
+      g.addColorStop(0,`rgba(0,212,255,${w.a})`);g.addColorStop(1,'rgba(0,90,120,0)');
+      ctx.fillStyle=g;ctx.fill();
     });
-    t++;
-    requestAnimationFrame(draw);
+    t++;requestAnimationFrame(d);
   }
-  draw();
+  d();
 })();
 
-// ── NAV + SECTION SYNC ──
-function setTab(id, btn){
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.content-tab').forEach(t => {
-    if(t.getAttribute('onclick').includes("'"+id+"'")) t.classList.add('active');
-    else t.classList.remove('active');
-  });
-  switchSection(id);
-}
-
-function setSection(id, btn){
-  document.querySelectorAll('.content-tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.nav-tab').forEach(t => {
-    if(t.getAttribute('onclick').includes("'"+id+"'")) t.classList.add('active');
-    else t.classList.remove('active');
-  });
-  switchSection(id);
-}
-
-function switchSection(id){
-  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-  const sec = document.getElementById('sec-' + id);
-  if(sec){ sec.classList.add('active'); }
-  if(id === 'skills') animateSkills();
-}
-
-// ── SKILLS ANIMATION ──
-function animateSkills(){
-  document.querySelectorAll('.skill-fill').forEach(bar => {
-    const w = bar.getAttribute('data-width');
-    setTimeout(() => { bar.style.width = w + '%'; }, 100);
-  });
-}
-
-// ── SCROLL: highlight nav on hero vs content ──
-window.addEventListener('scroll', () => {
-  const nav = document.querySelector('nav');
-  if(window.scrollY > 80) nav.style.background = 'rgba(11,25,41,0.97)';
-  else nav.style.background = 'rgba(11,25,41,0.85)';
+window.addEventListener('scroll',()=>{
+  document.getElementById('topnav').style.background=window.scrollY>60?'rgba(11,25,41,0.97)':'rgba(11,25,41,0.92)';
 });
+
+function go(id,btn){
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.getElementById('main').scrollIntoView({behavior:'smooth',block:'start'});
+  if(id==='skills')setTimeout(()=>{document.querySelectorAll('.sk-fill').forEach(b=>b.style.width=b.getAttribute('data-w')+'%')},200);
+}
 </script>
 </body>
 </html>
