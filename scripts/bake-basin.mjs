@@ -659,20 +659,72 @@ const labels = [
   { text: 'Forest', pos: at(-3, -12.5, 2), color: '#8fd6a0', ch: [5] },
 ];
 
-// Pack placement arrays into compact Float32Arrays for binary file
-const packF32 = (rows, stride) => {
-  const arr = new Float32Array(rows.length * stride);
+// Pack placement arrays compactly (Int16/Uint8) to keep total page weight well under 4 MB
+const clampByte = (x) => clamp(Math.round(x), 0, 255);
+const packPlacement = (rows, spec) => {
+  const posI16 = new Int16Array(rows.length * 3); // x, y, z * 200
+  const dataU8 = new Uint8Array(rows.length * spec.bytes);
   for (let i = 0; i < rows.length; i++) {
-    for (let j = 0; j < stride; j++) arr[i * stride + j] = rows[i][j];
+    const r = rows[i];
+    posI16[i * 3] = clamp(Math.round(r[0] * 200), -32767, 32767);
+    posI16[i * 3 + 1] = clamp(Math.round(r[1] * 200), -32767, 32767);
+    posI16[i * 3 + 2] = clamp(Math.round(r[2] * 200), -32767, 32767);
+    spec.write(r, dataU8, i * spec.bytes);
   }
-  return arr;
+  return { posI16, dataU8 };
 };
-const conifersF32 = packF32(conifers, 8);
-const broadleafF32 = packF32(broadleaf, 9);
-const cropsF32 = packF32(crops, 5);
-const housesF32 = packF32(houses, 8);
-const reedsF32 = packF32(reeds, 8);
-const vapourF32 = packF32(vapour, 4);
+const conPack = packPlacement(conifers, {
+  bytes: 5, // scale(0..2), ry(0..2pi), r, g, b
+  write: (r, a, o) => {
+    a[o] = clampByte((r[3] / 1.5) * 255);
+    a[o + 1] = clampByte((r[4] / (Math.PI * 2)) * 255);
+    a[o + 2] = clampByte(r[5] * 255);
+    a[o + 3] = clampByte(r[6] * 255);
+    a[o + 4] = clampByte(r[7] * 255);
+  },
+});
+const broadPack = packPlacement(broadleaf, {
+  bytes: 6, // sx, sy, ry, r, g, b
+  write: (r, a, o) => {
+    a[o] = clampByte((r[3] / 1.2) * 255);
+    a[o + 1] = clampByte((r[4] / 1.2) * 255);
+    a[o + 2] = clampByte((r[5] / (Math.PI * 2)) * 255);
+    a[o + 3] = clampByte(r[6] * 255);
+    a[o + 4] = clampByte(r[7] * 255);
+    a[o + 5] = clampByte(r[8] * 255);
+  },
+});
+const cropPack = packPlacement(crops, {
+  bytes: 2, // scale, type
+  write: (r, a, o) => {
+    a[o] = clampByte((r[3] / 2.0) * 255);
+    a[o + 1] = r[4] ? 255 : 0;
+  },
+});
+const housePack = packPlacement(houses, {
+  bytes: 5, // w, hh, d, ry, variant
+  write: (r, a, o) => {
+    a[o] = clampByte(r[3] * 255);
+    a[o + 1] = clampByte(r[4] * 255);
+    a[o + 2] = clampByte(r[5] * 255);
+    a[o + 3] = clampByte((r[6] / (Math.PI * 2)) * 255);
+    a[o + 4] = r[7] & 255;
+  },
+});
+const reedPack = packPlacement(reeds, {
+  bytes: 5, // scale, ry, r, g, b
+  write: (r, a, o) => {
+    a[o] = clampByte((r[3] / 1.5) * 255);
+    a[o + 1] = clampByte((r[4] / (Math.PI * 2)) * 255);
+    a[o + 2] = clampByte(r[5] * 255);
+    a[o + 3] = clampByte(r[6] * 255);
+    a[o + 4] = clampByte(r[7] * 255);
+  },
+});
+const vapPack = packPlacement(vapour, {
+  bytes: 1, // seed
+  write: (r, a, o) => { a[o] = clampByte(r[3] * 255); },
+});
 
 /* ---------------- 6. Write aligned binary buffer + JSON metadata ---------------- */
 const chunks = [];
@@ -697,12 +749,18 @@ append('splatU8', splatU8);
 append('colorU8', colorU8);
 append('metaU8', metaU8);
 append('sideHeightsI16', sideHeightsI16);
-append('conifersF32', conifersF32);
-append('broadleafF32', broadleafF32);
-append('cropsF32', cropsF32);
-append('housesF32', housesF32);
-append('reedsF32', reedsF32);
-append('vapourF32', vapourF32);
+append('conPosI16', conPack.posI16);
+append('conDataU8', conPack.dataU8);
+append('broadPosI16', broadPack.posI16);
+append('broadDataU8', broadPack.dataU8);
+append('cropPosI16', cropPack.posI16);
+append('cropDataU8', cropPack.dataU8);
+append('housePosI16', housePack.posI16);
+append('houseDataU8', housePack.dataU8);
+append('reedPosI16', reedPack.posI16);
+append('reedDataU8', reedPack.dataU8);
+append('vapPosI16', vapPack.posI16);
+append('vapDataU8', vapPack.dataU8);
 
 const binBuf = Buffer.concat(chunks);
 fs.mkdirSync(OUT_DIR, { recursive: true });
