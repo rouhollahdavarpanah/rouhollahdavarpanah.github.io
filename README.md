@@ -69,3 +69,17 @@ All runtime libraries and 3D assets are self-hosted in this repository (no exter
 - **HDRI environment map** — `kloppenheim_06_puresky` from **Poly Haven**, CC0 1.0 Universal (`https://polyhaven.com/license`), downsampled to `512×256` RGBE `.hdr`.
 - **Terrain PBR textures** — `grass_path_2`, `aerial_rocks_02`, `brown_mud_leaves_01`, `snow_02`, `sand_01` from **Poly Haven**, CC0 1.0 Universal (`https://polyhaven.com/license`), resized to `256×256` and compressed as ETC1S KTX2 with mipmaps.
 - **Diorama `.glb` models** — `pine.glb`, `oak.glb`, `house_a.glb`, `house_b.glb`, `farm.glb`, `turbine.glb`, `dam.glb`, authored procedurally in `scripts/build-models.mjs` and compressed with `gltf-transform` Meshopt + quantization (CC0 1.0 / repository-owned).
+
+## Automatic updates from Google Scholar and ORCID
+
+A GitHub Actions workflow (`.github/workflows/update-profile-data.yml`) runs every day at 04:23 UTC.
+It runs `scripts/update-profile-data.mjs`, which writes `data/metrics.js`:
+
+- **Google Scholar** (through SerpApi): total citations, h-index and the citation count of each paper.
+- **ORCID**: published works that are not yet in `data/content.js` are added automatically, with authors, journal, volume and pages from Crossref. A preprint whose journal version is already listed is skipped.
+
+`data/content.js` always wins: a paper you write there by hand is never replaced. If a source is down, yesterday's values stay. The file is only committed when something changed.
+
+Setup (once): add the repository secret `SERPAPI_KEY` (Settings > Secrets and variables > Actions > New repository secret) with your free SerpApi key.
+Manual run: Actions tab > Update profile data > Run workflow.
+To hide an automatically added work, add it to `data/content.js` with your own wording, or remove it from ORCID.

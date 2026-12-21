@@ -1,6 +1,22 @@
 /* Renders everything in data/content.js into the page. */
 (function () {
   const S = window.SITE || {};
+
+  /* merge the daily automatic data (data/metrics.js): Scholar citation counts and
+     works found on ORCID. Anything written by hand in data/content.js wins. */
+  const A = window.SITE_AUTO || null;
+  if (A) {
+    const nt = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim();
+    const same = (x, y) => { x = nt(x); y = nt(y); return x && y && (x === y || x.startsWith(y) || y.startsWith(x)); };
+    S.publications = S.publications || [];
+    (A.added || []).forEach(p => { if (!S.publications.some(q => (p.doi && q.doi && p.doi.toLowerCase() === q.doi.toLowerCase()) || same(q.t, p.t))) S.publications.push(p); });
+    const C = A.cites || {}, keys = Object.keys(C);
+    S.publications.forEach(p => { const k = keys.find(k => same(k, p.t)); if (k !== undefined) p.c = C[k]; });
+    S.publications.sort((x, y) => (+y.y || 0) - (+x.y || 0));
+  }
+  const fmtDate = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
+  const citeNote = A && A.updated && A.scholar ? 'Citation counts from Google Scholar, updated automatically every day (last change ' + fmtDate(A.updated) + ').'
+    : 'Citation counts from Google Scholar, checked ' + (S.citationsChecked || '') + '.';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const col = c => `var(--${c || 'water'})`;
@@ -28,11 +44,12 @@
   /* key figures, calculated from the publication list so they always agree with it */
   {
     const P = S.publications || [], cites = P.map(p => p.c || 0).sort((a, b) => b - a);
-    const total = cites.reduce((a, b) => a + b, 0), h = cites.filter((c, i) => c >= i + 1).length;
+    let total = cites.reduce((a, b) => a + b, 0), h = cites.filter((c, i) => c >= i + 1).length;
+    if (A && A.scholar && Number.isFinite(A.scholar.citations)) { total = A.scholar.citations; if (Number.isFinite(A.scholar.h_index)) h = A.scholar.h_index; }
     const others = new Set(); P.forEach(p => p.a.forEach(n => { if (n !== S.me && !/^et al/.test(n)) others.add(n); }));
     const facts = [[total, 'citations'], [h, 'h-index'], [P.filter(p => p.type === 'j').length, 'journal articles'], [others.size, 'co-authors']];
     $('facts').innerHTML = facts.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
-    $('metricsSource').textContent = 'Citation counts from Google Scholar, checked ' + (S.citationsChecked || '') + '.';
+    $('metricsSource').textContent = citeNote;
   }
   const icons = {
     orcid: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#a6ce39"/><path d="M8 7.2v.01M8 10v7M11 10v7h2.6a3.5 3.5 0 0 0 0-7H11" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
@@ -66,7 +83,7 @@
     if (p.doi) f.push(['doi', p.doi]);
     return `@${p.type === 'j' ? 'article' : 'misc'}{${key},\n${f.map(([k, v]) => `  ${k} = {${v}}`).join(',\n')}\n}`;
   }
-  $('coauthors').textContent = 'Peer reviewed articles and preprints. Citation counts from Google Scholar, checked ' + (S.citationsChecked || '') + '.';
+  $('coauthors').textContent = 'Peer reviewed articles and preprints. ' + citeNote;
   const maxC = Math.max(1, ...pubs.map(p => p.c || 0));
   let fType = 'all', fQ = '', fSort = 'y';
   const present = Object.keys(kinds).filter(k => pubs.some(p => p.type === k));
