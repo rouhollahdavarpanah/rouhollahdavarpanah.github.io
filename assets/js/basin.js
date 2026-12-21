@@ -407,7 +407,7 @@
       else renderer.render(scene, cam);
 
       const co2Pos = co2[2].position;
-      tags.forEach(o => { wp.copy(o.p || co2Pos).project(cam); const on = wp.z < 1 && o.ch.includes(ci) && Math.abs(f - ci) < .32 && Math.abs(wp.x) < .98 && Math.abs(wp.y) < .9;
+      tags.forEach(o => { wp.copy(o.p || co2Pos).project(cam); const sy = (1 - wp.y) / 2 * Hh, on = wp.z < 1 && o.ch.includes(ci) && Math.abs(f - ci) < .32 && Math.abs(wp.x) < .95 && sy > 92 && sy < Hh - 30;
         o.el.style.left = Math.min(W - 70, Math.max(70, (wp.x + 1) / 2 * W)) + 'px'; o.el.style.top = ((1 - wp.y) / 2 * Hh) + 'px'; o.el.style.opacity = on ? 1 : 0; });
 
       if (visible && !reduce) raf = requestAnimationFrame(frame);

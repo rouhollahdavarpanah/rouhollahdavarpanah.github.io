@@ -25,8 +25,15 @@
   }
 
   /* about */
-  $('facts').innerHTML = (S.metrics || []).map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
-  $('metricsSource').textContent = S.metricsSource || '';
+  /* key figures, calculated from the publication list so they always agree with it */
+  {
+    const P = S.publications || [], cites = P.map(p => p.c || 0).sort((a, b) => b - a);
+    const total = cites.reduce((a, b) => a + b, 0), h = cites.filter((c, i) => c >= i + 1).length;
+    const others = new Set(); P.forEach(p => p.a.forEach(n => { if (n !== S.me && !/^et al/.test(n)) others.add(n); }));
+    const facts = [[total, 'citations'], [h, 'h-index'], [P.filter(p => p.type === 'j').length, 'journal articles'], [others.size, 'co-authors']];
+    $('facts').innerHTML = facts.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+    $('metricsSource').textContent = 'Citation counts from Google Scholar, checked ' + (S.citationsChecked || '') + '.';
+  }
   const icons = {
     orcid: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#a6ce39"/><path d="M8 7.2v.01M8 10v7M11 10v7h2.6a3.5 3.5 0 0 0 0-7H11" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
     scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 10l10 7 10-7z" fill="#4285f4"/><circle cx="12" cy="16" r="4.5" fill="#356ac3"/></svg>',
@@ -59,7 +66,7 @@
     if (p.doi) f.push(['doi', p.doi]);
     return `@${p.type === 'j' ? 'article' : 'misc'}{${key},\n${f.map(([k, v]) => `  ${k} = {${v}}`).join(',\n')}\n}`;
   }
-  $('coauthors').textContent = 'Peer reviewed articles and preprints. ' + (S.coauthors || '');
+  $('coauthors').textContent = 'Peer reviewed articles and preprints. Citation counts from Google Scholar, checked ' + (S.citationsChecked || '') + '.';
   const maxC = Math.max(1, ...pubs.map(p => p.c || 0));
   let fType = 'all', fQ = '', fSort = 'y';
   const present = Object.keys(kinds).filter(k => pubs.some(p => p.type === k));
@@ -115,10 +122,21 @@
   /* header state and active link */
   const head = $('top'), story = $('story');
   const navs = [...document.querySelectorAll('nav.links a')];
-  const onScroll = () => head.classList.toggle('solid', scrollY > story.offsetTop + story.offsetHeight - 70);
+  const onScroll = () => {
+    const end = story.offsetTop + story.offsetHeight - 90;
+    head.classList.toggle('solid', scrollY > end);
+    head.classList.toggle('dim', scrollY > 40 && scrollY <= end);
+  };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
   const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id], #story').forEach(s => secObs.observe(s));
+
+  /* small-screen menu */
+  const menuBtn = $('menubtn');
+  const closeMenu = () => { head.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  menuBtn.addEventListener('click', () => { const o = !head.classList.contains('open'); head.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', String(o)); });
+  navs.forEach(a => a.addEventListener('click', closeMenu));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   /* CO2 lab read-outs. The basin script picks up window.__ppm. */
   const ppm = $('ppm');

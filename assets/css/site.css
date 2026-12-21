@@ -23,19 +23,28 @@ a{color:var(--water)}a:hover{text-decoration-thickness:2px}
 
 /* header */
 header.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.top.dim{background:#06161bb8;backdrop-filter:blur(12px);border-color:#ffffff14}
 header.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-color:var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
-.mark{font:600 18px var(--sans);text-decoration:none;color:#e5eef0;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark{flex:none;font:600 18px var(--sans);text-decoration:none;color:#e5eef0;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .mark svg{flex:none}
 nav.links{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav.links a{flex:none;color:#c6d6da;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
 nav.links a:hover,nav.links a.on{color:#fff;background:#ffffff14}
+.menubtn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2e;background:none;color:#e5eef0;place-items:center;cursor:pointer;margin-left:auto}
+header.solid .menubtn{color:var(--ink);border-color:var(--line)}
 .themebtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2e;background:none;color:#e5eef0;display:grid;place-items:center;cursor:pointer}
 header.solid .mark{color:var(--ink)}
 header.solid nav.links a{color:var(--mut)}
 header.solid nav.links a:hover,header.solid nav.links a.on{color:var(--ink);background:var(--bg2)}
 header.solid .themebtn{color:var(--ink);border-color:var(--line)}
-@media(max-width:760px){.mark span{display:none}nav.links a{padding:10px 8px;font-size:14px}}
+@media(max-width:760px){
+ .menubtn{display:grid}
+ nav.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 16px;background:#06161bf2;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1a}
+ header.open nav.links{display:flex}
+ nav.links a{padding:14px 12px;font-size:16px}
+ header.solid nav.links{background:var(--bg);border-color:var(--line)}
+}
 
 /* 3D story */
 #story{position:relative;background:radial-gradient(110% 80% at 62% 28%,#2a6f86 0%,#0f3a4a 42%,var(--deep) 100%);color:#e5eef0}

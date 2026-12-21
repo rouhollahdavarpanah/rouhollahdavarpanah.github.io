@@ -3,8 +3,9 @@
    "ch" (book chapter) or "conf" (conference). c is the citation count. */
 window.SITE = {
   me: "Davarpanah, R.",
-  metricsSource: "Citation figures from Google Scholar, December 2026.",
-  metrics: [["69", "citations"], ["4", "h-index"], ["4", "journal articles"], ["7", "countries of co-authors"]],
+  /* The four numbers under "About" are calculated from the publication list below.
+     Update the c value (citations) of each paper from Google Scholar and change this date. */
+  citationsChecked: "14 December 2026",
 
   links: [
     { id: "orcid", label: "ORCID", url: "https://orcid.org/0000-0001-7932-3141" },
@@ -26,10 +27,8 @@ window.SITE = {
     { url: "https://github.com/rouhollahdavarpanah/swatplus_roully", s: "Open source on GitHub", h: "swatplus_roully", p: "My public fork of SWAT+, the river basin model I develop during my PhD." }
   ],
 
-  coauthors: "Co-authors based in Iran, Poland, Denmark, Malaysia, Australia, Saudi Arabia and Georgia.",
-
   publications: [
-    { y: 2026, type: "pre", t: "Improving SWAT+ representation of crop‑hydrologic processes under elevated CO₂ for reliable hydrological projections", a: ["Davarpanah, R.", "Piniewski, M.", "Thorp, K. R.", "Bieger, K."], v: "Preprint, ResearchGate", doi: "10.13140/RG.2.2.28639.83368", tags: ["SWAT+", "CO₂", "crops"] },
+    { y: 2026, type: "pre", t: "Improving SWAT+ representation of crop‑hydrologic processes under elevated CO₂ for reliable hydrological projections", a: ["Davarpanah, R.", "Piniewski, M.", "Thorp, K. R.", "Bieger, K."], v: "ResearchGate", doi: "10.13140/RG.2.2.28639.83368", tags: ["SWAT+", "CO₂", "crops"] },
     { y: 2025, type: "j", t: "Selecting CMIP6 precipitation models by integrating relative importance metrics, compromise programming index, and Jenks optimized classification", a: ["Ershadfath, F.", "Davarpanah, R.", "Sa'adi, Z.", "Piniewski, M.", "Trolle, D.", "Olesen, J. E."], v: "Science of the Total Environment", vol: "1006", pages: "180935", doi: "10.1016/j.scitotenv.2025.180935", c: 7, oa: true, tags: ["climate", "CMIP6"] },
     { y: 2025, type: "j", t: "Designing advanced feature selection and uncertainty quantification‑based deep learning approach to predict chlorophyll‑a and water bloom risks in dam reservoir", a: ["Seifi, A.", "Riahi‑Madvar, H.", "Davarpanah, R.", "Ali, M.", "Mashat, A.‑W."], v: "Journal of Water Process Engineering", vol: "77", pages: "108341", doi: "10.1016/j.jwpe.2025.108341", c: 10, oa: true, tags: ["machine learning", "water quality"] },
     { y: 2024, type: "j", t: "Evaluation of total dissolved solids in rivers by improved neuro fuzzy approaches using metaheuristic algorithms", a: ["Jannatkhah, M.", "Davarpanah, R.", "Fakouri, B.", "Kisi, O."], v: "Earth Science Informatics", vol: "17", no: "2", pages: "1501–1522", doi: "10.1007/s12145-024-01220-x", c: 4, tags: ["machine learning", "water quality"] },
