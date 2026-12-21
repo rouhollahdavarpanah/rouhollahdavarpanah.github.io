@@ -119,15 +119,20 @@
     : `<div class="${c.wide ? 'wide' : ''}"><small>${esc(c.l)}</small><span>${esc(c.v)}</span></div>`).join('');
   $('yr').textContent = new Date().getFullYear();
 
-  /* header state and active link */
+  /* header state and active link (cached geometry to avoid layout thrashing on scroll) */
   const head = $('top'), story = $('story');
   const navs = [...document.querySelectorAll('nav.links a')];
+  let storyEnd = 0;
+  const measureStory = () => { storyEnd = story.offsetTop + story.offsetHeight - 90; };
   const onScroll = () => {
-    const end = story.offsetTop + story.offsetHeight - 90;
-    head.classList.toggle('solid', scrollY > end);
-    head.classList.toggle('dim', scrollY > 40 && scrollY <= end);
+    const y = scrollY;
+    head.classList.toggle('solid', y > storyEnd);
+    head.classList.toggle('dim', y > 40 && y <= storyEnd);
   };
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  measureStory();
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { measureStory(); onScroll(); }).observe(story);
+  addEventListener('resize', () => { measureStory(); onScroll(); }, { passive: true });
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id], #story').forEach(s => secObs.observe(s));
 
