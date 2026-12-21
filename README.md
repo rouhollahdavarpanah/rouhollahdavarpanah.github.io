@@ -1,6 +1,6 @@
 # rouhollahdavarpanah.github.io
 
-Personal academic website. Plain HTML, CSS and JavaScript. No build step.
+Personal academic website. Plain HTML, CSS and JavaScript (ES modules via local import map). No build step required.
 
 ## How to update the content
 
@@ -20,11 +20,52 @@ Profile photo: put it at `assets/images/profile.jpg` (portrait, about 800 x 1000
 
 ## Files
 
-- `index.html` page structure and the text of the 3D intro
-- `data/content.js` all content
-- `assets/css/site.css` styles (colours are variables at the top)
-- `assets/js/site.js` renders the content, filters, search, BibTeX, theme switch
-- `assets/js/basin.js` the 3D river basin
-- `assets/vendor/three.min.js` Three.js r160, stored locally
+- `index.html` page structure, import map and the text of the 3D intro
+- `data/content.js` all academic content (single source of truth)
+- `assets/css/site.css` styles (colours are CSS variables at the top)
+- `assets/js/site.js` renders content, filters, search, BibTeX, theme switch, CO₂ lab read-outs
+- `assets/js/basin-loader.js` lightweight bootstrapper for chapter dots, WebGL check and lazy 3D load
+- `assets/js/basin.js` 3D river basin diorama (Three.js r187 ES module, GPU-animated particles/CO₂/crops, PBR splat terrain, water, clouds, post-processing)
+- `assets/data/basin-meta.json` & `assets/data/basin-data.bin` pre-baked heightfield, 16-direction horizon AO, splat map and compact object placements
+- `assets/env/kloppenheim_06_puresky_512.hdr` CC0 1k→512×256 HDRI environment map for IBL lighting
+- `assets/textures/terrain/*.ktx2` 8 compressed ETC1S KTX2 PBR terrain textures (grass, rock, soil, snow, sand)
+- `assets/models/*.glb` 7 Meshopt-compressed diorama models (`pine`, `oak`, `house_a`, `house_b`, `farm`, `turbine`, `dam`)
+- `assets/vendor/` self-hosted ES module builds (`three.core.min.js`, `three.module.min.js`, `three-addons.mjs`, `postfx.mjs`, `meshopt_decoder.module.js`, `basis/`)
+- `scripts/bake-basin.mjs` offline baker that regenerates `assets/data/`
+- `scripts/build-models.mjs` offline builder that regenerates Meshopt-compressed `assets/models/*.glb`
+- `docs/upgrade/` audit report (`PLAN.md`), plus `before/` and `after/` screenshots
 
-When you change a CSS or JS file, also change the `?v=` date next to its name in `index.html`, so visitors get the new file instead of an old copy from their browser cache.
+When you change a CSS or JS file, also change the `?v=` date next to its name in `index.html` (and in `basin-loader.js` / `basin.js` for dynamically loaded modules/assets), so visitors get the new file instead of an old copy from their browser cache.
+
+## 3D quality tiers
+
+The diorama automatically detects the device and adapts pixel ratio from measured frame time:
+
+- **High** (desktop WebGL 2): full `161×161` terrain, KTX2 PBR splat + normal maps, CC0 HDRI IBL, full foliage density, and `pmndrs/postprocessing` (`N8AO` half-res, `SMAA`, tilt-shift `DepthOfField`, selective `Bloom`, `Vignette`, `AgX` tone mapping). Automatically steps down DPR or disables post-processing if frame time stays above budget.
+- **Medium** (tablets / lower-core laptops): full terrain, KTX2 PBR splat, HDRI IBL, medium foliage density, direct `AgX` renderer (no post-processing overhead).
+- **Low** (phones / software WebGL): subsampled `81×81` terrain, 512 shadow map without tree shadows, compact foliage & cloud density, direct `AgX` renderer.
+
+Respects `prefers-reduced-motion: reduce`, pauses rendering when `#story` is off screen or the tab is hidden, and falls back gracefully with working chapter dots if WebGL is unavailable.
+
+## Rebuilding offline 3D data (optional)
+
+No build step is needed to host or edit the site. If you ever modify terrain geometry or diorama models:
+
+- Terrain & placements: `node scripts/bake-basin.mjs` (pure Node.js, zero dependencies)
+- `.glb` models: `node scripts/build-models.mjs` (requires `@gltf-transform/core`, `extensions`, `functions`, and `meshoptimizer` installed outside the repo)
+
+## Third-party libraries & asset licences
+
+All runtime libraries and 3D assets are self-hosted in this repository (no external CDN requests except Google Fonts).
+
+### Libraries
+- **Three.js r187** — MIT License (`https://github.com/mrdoob/three.js`)
+- **pmndrs/postprocessing 6.39.6** — Zlib License (`https://github.com/pmndrs/postprocessing`)
+- **n8ao 2.1.2** — MIT License (`https://github.com/N8python/n8ao`)
+- **meshoptimizer** (`meshopt_decoder.module.js`) — MIT License (`https://github.com/zeux/meshoptimizer`)
+- **Basis Universal transcoder** (`assets/vendor/basis/`) — Apache-2.0 License (`https://github.com/BinomialLLC/basis_universal`)
+
+### 3D assets & textures
+- **HDRI environment map** — `kloppenheim_06_puresky` from **Poly Haven**, CC0 1.0 Universal (`https://polyhaven.com/license`), downsampled to `512×256` RGBE `.hdr`.
+- **Terrain PBR textures** — `grass_path_2`, `aerial_rocks_02`, `brown_mud_leaves_01`, `snow_02`, `sand_01` from **Poly Haven**, CC0 1.0 Universal (`https://polyhaven.com/license`), resized to `256×256` and compressed as ETC1S KTX2 with mipmaps.
+- **Diorama `.glb` models** — `pine.glb`, `oak.glb`, `house_a.glb`, `house_b.glb`, `farm.glb`, `turbine.glb`, `dam.glb`, authored procedurally in `scripts/build-models.mjs` and compressed with `gltf-transform` Meshopt + quantization (CC0 1.0 / repository-owned).

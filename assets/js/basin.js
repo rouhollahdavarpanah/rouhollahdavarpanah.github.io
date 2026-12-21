@@ -11,6 +11,7 @@ import { GLTFLoader, KTX2Loader, RGBELoader, mergeGeometries } from 'three-addon
 import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
 
 const yieldFrame = () => new Promise((r) => requestAnimationFrame(r));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, u) => a + (b - a) * u;
 
@@ -25,9 +26,10 @@ function detectTier(renderer, viewW) {
   const isSoftware = /swiftshader|llvmpipe|software|warp/i.test(gpuStr);
   const cores = navigator.hardwareConcurrency || 4;
   const mem = navigator.deviceMemory || 4;
-  const isMobile = viewW < 900 || matchMedia('(pointer: coarse)').matches;
-  if (isSoftware) return { name: 'low', gpuStr };
-  if (isMobile) return { name: cores >= 6 && mem >= 6 ? 'medium' : 'low', gpuStr };
+  const isPhone = viewW < 768;
+  const isTablet = viewW >= 768 && viewW < 900;
+  if (isSoftware || isPhone) return { name: 'low', gpuStr };
+  if (isTablet || matchMedia('(pointer: coarse)').matches) return { name: 'medium', gpuStr };
   if (cores >= 4 && mem >= 4) return { name: 'high', gpuStr };
   return { name: 'medium', gpuStr };
 }
@@ -42,7 +44,7 @@ const TIER_CFG = {
     maxReeds: 520,
     cloudPuffs: 84,
     rainCount: 420,
-    dprStart: 1.5,
+    dprStart: 1.25,
     dprFloor: 0.8,
     targetMs: 18,
     postfx: true,
@@ -186,8 +188,8 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
 
   // Stage 1: fetch pre-baked terrain & compact placement buffer
   const [meta, buf] = await Promise.all([
-    fetch('./assets/data/basin-meta.json?v=20261222').then((r) => r.json()),
-    fetch('./assets/data/basin-data.bin?v=20261222').then((r) => r.arrayBuffer()),
+    fetch('./assets/data/basin-meta.json?v=20261224').then((r) => r.json()),
+    fetch('./assets/data/basin-data.bin?v=20261224').then((r) => r.arrayBuffer()),
   ]);
 
   const L = meta.layout;
@@ -837,7 +839,7 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
   await MeshoptDecoder.ready;
   const gltfLoader = new GLTFLoader();
   gltfLoader.setMeshoptDecoder(MeshoptDecoder);
-  const loadGlb = (n) => gltfLoader.loadAsync(`./assets/models/${n}.glb?v=20261222`);
+  const loadGlb = (n) => gltfLoader.loadAsync(`./assets/models/${n}.glb?v=20261224`);
   const [gPine, gOak, gHouseA, gHouseB, gFarm, gTurb, gDam] = await Promise.all([
     loadGlb('pine'), loadGlb('oak'), loadGlb('house_a'), loadGlb('house_b'),
     loadGlb('farm'), loadGlb('turbine'), loadGlb('dam'),
@@ -1382,12 +1384,12 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
   birds.frustumCulled = false;
   scene.add(birds);
 
-  // Stage 5: Async CC0 1k HDRI (Poly Haven) + 8 CC0 KTX2 PBR terrain textures
-  await yieldFrame();
+  // Stage 5: Async CC0 HDRI (Poly Haven) + 8 CC0 KTX2 PBR terrain textures
+  await sleep(120);
   stage = 'loading-hdri-ktx2';
   const pmrem = new THREE.PMREMGenerator(renderer);
   const rgbeLoader = new RGBELoader();
-  const hdriPromise = rgbeLoader.loadAsync('./assets/env/kloppenheim_06_puresky_512.hdr?v=20261223')
+  await rgbeLoader.loadAsync('./assets/env/kloppenheim_06_puresky_512.hdr?v=20261224')
     .then((hdr) => {
       const envMap = pmrem.fromEquirectangular(hdr).texture;
       scene.environment = envMap;
@@ -1397,18 +1399,18 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
     })
     .catch((e) => console.warn('HDRI load skipped:', e));
 
-  let ktxPromise = Promise.resolve();
   if (cfg.useKtx2) {
+    await sleep(60);
     const ktx2 = new KTX2Loader();
     ktx2.setTranscoderPath('./assets/vendor/basis/');
     ktx2.detectSupport(renderer);
-    const loadK = (name, isSRGB) => ktx2.loadAsync(`./assets/textures/terrain/${name}.ktx2?v=20261222`).then((tx) => {
+    const loadK = (name, isSRGB) => ktx2.loadAsync(`./assets/textures/terrain/${name}.ktx2?v=20261224`).then((tx) => {
       tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
       tx.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
       tx.colorSpace = isSRGB ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       return tx;
     });
-    ktxPromise = Promise.all([
+    await Promise.all([
       loadK('grass_diff', true), loadK('grass_nor', false),
       loadK('rock_diff', true), loadK('rock_nor', false),
       loadK('soil_diff', true), loadK('soil_nor', false),
@@ -1422,11 +1424,10 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
       ktx2.dispose();
     }).catch((e) => console.warn('KTX2 load skipped:', e));
   }
-  await Promise.all([hdriPromise, ktxPromise]);
 
   // Stage 6 (High tier only): pmndrs/postprocessing + N8AO + SMAA + tilt-shift DOF + Bloom + AgX
   if (cfg.postfx && renderer.capabilities.isWebGL2) {
-    await yieldFrame();
+    await sleep(180);
     stage = 'loading-postfx';
     try {
       const fx = await import('postfx');
@@ -1434,8 +1435,8 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
       comp.addPass(new fx.RenderPass(scene, cam));
       const n8ao = new fx.N8AOPostPass(scene, cam, W, Hh);
       n8ao.configuration.halfRes = true;
-      n8ao.configuration.aoSamples = 6;
-      n8ao.configuration.denoiseSamples = 2;
+      n8ao.configuration.aoSamples = 4;
+      n8ao.configuration.denoiseSamples = 1;
       n8ao.configuration.aoRadius = 1.35;
       n8ao.configuration.intensity = 1.45;
       n8ao.configuration.color = new THREE.Color(0x132228);
@@ -1445,8 +1446,8 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
       dofEffect = new fx.DepthOfFieldEffect(cam, {
         worldFocusDistance: 70,
         worldFocusRange: 45,
-        bokehScale: 1.4,
-        resolutionScale: 0.4,
+        bokehScale: 1.5,
+        resolutionScale: 0.35,
       });
       const bloom = new fx.BloomEffect({ mipmapBlur: true, luminanceThreshold: 1.05, intensity: 0.22 });
       const vignette = new fx.VignetteEffect({ offset: 0.36, darkness: 0.28 });
