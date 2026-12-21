@@ -26,3 +26,5 @@ Profile photo: put it at `assets/images/profile.jpg` (portrait, about 800 x 1000
 - `assets/js/site.js` renders the content, filters, search, BibTeX, theme switch
 - `assets/js/basin.js` the 3D river basin
 - `assets/vendor/three.min.js` Three.js r160, stored locally
+
+When you change a CSS or JS file, also change the `?v=` date next to its name in `index.html`, so visitors get the new file instead of an old copy from their browser cache.
