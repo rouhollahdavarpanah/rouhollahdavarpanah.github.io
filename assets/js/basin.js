@@ -23,13 +23,18 @@ function detectTier(renderer, viewW) {
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     gpuStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
   } catch {}
+  const forced = new URLSearchParams(location.search).get('tier');
+  if (forced && TIER_CFG[forced]) return { name: forced, gpuStr };
   const isSoftware = /swiftshader|llvmpipe|software|warp/i.test(gpuStr);
+  /* integrated and mobile GPUs: full post-processing costs more than it gives */
+  const isIntegrated = /intel|uhd|iris|mali|adreno|powervr|apple gpu|radeon\(tm\) graphics|radeon graphics|vega \d+ graphics/i.test(gpuStr) && !/arc\b|apple m\d/i.test(gpuStr);
   const cores = navigator.hardwareConcurrency || 4;
   const mem = navigator.deviceMemory || 4;
   const isPhone = viewW < 768;
   const isTablet = viewW >= 768 && viewW < 900;
   if (isSoftware || isPhone) return { name: 'low', gpuStr };
   if (isTablet || matchMedia('(pointer: coarse)').matches) return { name: 'medium', gpuStr };
+  if (isIntegrated) return { name: 'medium', gpuStr };
   if (cores >= 4 && mem >= 4) return { name: 'high', gpuStr };
   return { name: 'medium', gpuStr };
 }
@@ -49,6 +54,7 @@ const TIER_CFG = {
     targetMs: 18,
     postfx: true,
     useKtx2: true,
+    maxPx: 1920,
   },
   medium: {
     terrainStep: 1,
@@ -64,6 +70,7 @@ const TIER_CFG = {
     targetMs: 22,
     postfx: false,
     useKtx2: true,
+    maxPx: 1600,
   },
   low: {
     terrainStep: 2,
@@ -79,8 +86,11 @@ const TIER_CFG = {
     targetMs: 32,
     postfx: false,
     useKtx2: false,
+    maxPx: 1100,
   },
 };
+/* never render more than cfg.maxPx pixels across, whatever the screen and zoom */
+const dprCap = (cfg, w) => Math.max(0.6, Math.min(devicePixelRatio || 1, cfg.dprStart, cfg.maxPx / Math.max(1, w)));
 
 /* ---------------- Geometry helpers ---------------- */
 function prepForMerge(g) {
@@ -224,14 +234,22 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
   const detected = detectTier(renderer, W);
   let tierName = detected.name;
   let cfg = TIER_CFG[tierName];
-  let currentDpr = Math.min(devicePixelRatio || 1, cfg.dprStart);
+  let currentDpr = dprCap(cfg, W);
+
+  /* start downloading the later assets now, in parallel with building the terrain */
+  {
+    const v = '?v=20261224', list = ['pine', 'oak', 'house_a', 'house_b', 'farm', 'turbine', 'dam'].map((n) => `./assets/models/${n}.glb${v}`);
+    list.push(`./assets/env/kloppenheim_06_puresky_512.hdr${v}`);
+    if (cfg.useKtx2) ['grass_diff', 'grass_nor', 'rock_diff', 'rock_nor', 'soil_diff', 'soil_nor', 'snow_diff', 'sand_diff'].forEach((n) => list.push(`./assets/textures/terrain/${n}.ktx2${v}`));
+    list.forEach((href) => { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = href; document.head.appendChild(l); });
+  }
 
   renderer.setPixelRatio(currentDpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = tierName === 'low' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = tierName === 'low' ? THREE.PCFShadowMap : THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x133846, 0.0034);
@@ -634,7 +652,7 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
 
   // Camera keyframes & pointer drag
   const KF = [
-    { az: 0.62, el: 0.50, d: 70, t: [0, 1.5, 0] },
+    { az: 0.62, el: 0.50, d: 78, t: [0, 1.5, 0] },
     { az: 0.5, el: 0.2, d: 38, t: [-8, 9, -9.5] },
     { az: 0.55, el: 0.42, d: 17, t: [-5.6, 3.6, -5.6] },
     { az: -0.25, el: 0.42, d: 17, t: [4, 1.6, 5] },
@@ -662,6 +680,8 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
   const MAX_CO2 = 60;
 
   function poke() { if (!raf && visible && pageActive) raf = requestAnimationFrame(frame); }
+  let revealed = false, stage1At = Infinity;
+  function reveal() { revealed = true; story.classList.add('live'); }
 
   canvas.addEventListener('pointerdown', (e) => {
     drag = { x: e.clientX, y: e.clientY, az: dragAz, el: dragEl };
@@ -680,9 +700,11 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
   function resize() {
     W = Math.max(1, canvas.clientWidth);
     Hh = Math.max(1, canvas.clientHeight);
+    const cap = dprCap(cfg, W);
+    if (currentDpr > cap) { currentDpr = cap; renderer.setPixelRatio(currentDpr); }
     renderer.setSize(W, Hh, false);
     cam.aspect = W / Hh;
-    if (W >= 900) cam.setViewOffset(W, Hh, -W * 0.23, 0, W, Hh);
+    if (W >= 900) cam.setViewOffset(W, Hh, -W * 0.21, 0, W, Hh);
     else cam.setViewOffset(W, Hh, 0, Hh * 0.17, W, Hh);
     cam.updateProjectionMatrix();
     if (composer) composer.setSize(W, Hh);
@@ -703,7 +725,7 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
       emaDt = emaDt * 0.92 + rawDt * 0.08;
       if (++framesSinceScale >= 45) {
         framesSinceScale = 0;
-        const maxDpr = Math.min(devicePixelRatio || 1, cfg.dprStart);
+        const maxDpr = dprCap(cfg, W);
         if (emaDt > cfg.targetMs * 1.25) {
           if (currentDpr > cfg.dprFloor) {
             currentDpr = Math.max(cfg.dprFloor, +(currentDpr - 0.15).toFixed(2));
@@ -743,11 +765,14 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
     }
 
     const f = progress();
+    if (!revealed && (stage === 'ready' || f > 0.12 || now - stage1At > 7000)) reveal();
     const i = Math.min(KF.length - 2, Math.floor(f));
     const fr = f - i;
     const u = fr * fr * (3 - 2 * fr);
     const A = KF[i], B = KF[i + 1];
-    const far = W < 900 ? 1.3 : 1;
+    /* narrow portrait screens need the camera further back so the whole block fits */
+    const MF = [2.05, 1.45, 1.3, 1.3, 1.35, 1.3];
+    const far = W < 900 ? lerp(MF[i], MF[i + 1], u) * clamp(0.62 / (W / Hh), 0.8, 1.15) : 1;
     const az = lerp(A.az, B.az, u) + dragAz + (reduce ? 0 : Math.sin(t * 0.11) * 0.07);
     const el = Math.max(0.1, lerp(A.el, B.el, u) + dragEl);
     const d = lerp(A.d, B.d, u) * far;
@@ -825,6 +850,7 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
 
   // Render First 3D Frame immediately!
   stage = 'stage1-terrain';
+  stage1At = performance.now();
   poke();
 
   /* ---------------- Progressive Background Stages (zero main-thread stall) ---------------- */
@@ -1385,7 +1411,7 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
   scene.add(birds);
 
   // Stage 5: Async CC0 HDRI (Poly Haven) + 8 CC0 KTX2 PBR terrain textures
-  await sleep(120);
+  await yieldFrame();
   stage = 'loading-hdri-ktx2';
   const pmrem = new THREE.PMREMGenerator(renderer);
   const rgbeLoader = new RGBELoader();
@@ -1400,7 +1426,7 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
     .catch((e) => console.warn('HDRI load skipped:', e));
 
   if (cfg.useKtx2) {
-    await sleep(60);
+    
     const ktx2 = new KTX2Loader();
     ktx2.setTranscoderPath('./assets/vendor/basis/');
     ktx2.detectSupport(renderer);
@@ -1427,7 +1453,7 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
 
   // Stage 6 (High tier only): pmndrs/postprocessing + N8AO + SMAA + tilt-shift DOF + Bloom + AgX
   if (cfg.postfx && renderer.capabilities.isWebGL2) {
-    await sleep(180);
+    await yieldFrame();
     stage = 'loading-postfx';
     try {
       const fx = await import('postfx');
@@ -1465,6 +1491,7 @@ export async function initBasin({ canvas, story, tagBox, progress, setChapter, r
     }
   }
 
+  try { if (renderer.compileAsync) await renderer.compileAsync(scene, cam); } catch (e) { /* compile lazily instead */ }
   stage = 'ready';
   poke();
   readyResolve();

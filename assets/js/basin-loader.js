@@ -60,7 +60,7 @@ if (canvas && hasWebGL()) {
   requestAnimationFrame(() => {
     setTimeout(async () => {
       try {
-        const mod = await import('./basin.js?v=20261224');
+        const mod = await import('./basin.js?v=20261227');
         removeEventListener('scroll', onScrollFallback);
         await mod.initBasin({ canvas, story, tagBox, progress, setChapter, reduce, getStoryMetrics: () => ({ storyTop, viewH }) });
       } catch (err) {

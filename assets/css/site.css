@@ -81,7 +81,7 @@ header.solid .themebtn{color:var(--ink);border-color:var(--line)}
 .btn:hover{background:#ffffff1f}
 .btn.main{background:#5fb2f2;border-color:#5fb2f2;color:#05202c!important}
 .btn.main:hover{background:#86c6f6}
-.hint{font:14px var(--sans)!important;color:#8fb0ba!important;margin:22px 0 0!important;display:flex;align-items:center;gap:10px}
+.hint{text-wrap:balance;font:14px var(--sans)!important;color:#8fb0ba!important;margin:22px 0 0!important;display:flex;align-items:center;gap:10px}
 .mouse{width:18px;height:28px;border:2px solid currentColor;border-radius:10px;position:relative;flex:none}
 .mouse::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;background:currentColor;border-radius:2px;animation:wheel 1.6s infinite}
 @keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(9px);opacity:0}}
@@ -219,3 +219,62 @@ footer a{color:#a9c1c8}
 @media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font:600 14px var(--sans);padding:10px 18px;border-radius:99px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
+
+/* ===== Layout and typography, December 2026 ===== */
+html{-webkit-text-size-adjust:100%}
+h1,h2,h3{text-wrap:balance}
+/* running text is justified and hyphenated so every paragraph fills its box */
+.about .atext p,.lead,.theme p,.proj p,ul.tl p,.code p,.card p.j,.kit p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.band{padding:clamp(56px,7vw,104px) 0}
+
+/* section header: title on the left, introduction on the right */
+.shead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(28px,3.5vw,44px);padding-bottom:clamp(20px,2.5vw,32px);border-bottom:1px solid var(--line)}
+.shead h2{margin:0}
+.shead .lead{margin:0;max-width:none}
+#contact .shead{border-color:#ffffff1f}
+@media(max-width:900px){.shead{grid-template-columns:minmax(0,1fr);align-items:start}}
+
+/* About: portrait, text, key figures */
+.about{grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,270px);gap:clamp(28px,4vw,56px);align-items:start}
+.about .atext h2{margin-bottom:.6em}
+.about .atext p{max-width:none}
+.photo{box-shadow:0 18px 40px -22px #06161b80}
+.photo picture{position:absolute;inset:0}
+.aside{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
+.aside .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line);gap:1px}
+.aside .facts div{background:var(--bg);padding:16px 16px 14px}
+.aside .facts b{font-size:clamp(30px,3vw,40px)}
+.aside .ids{margin-top:2px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.aside .ids a{justify-content:flex-start;border-radius:12px}
+@media(max-width:1100px){.about{grid-template-columns:minmax(0,260px) minmax(0,1fr)}.aside{grid-column:2;position:static}.aside .facts{grid-template-columns:repeat(4,minmax(0,1fr))}.aside .ids{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.aside{grid-column:auto}.photo{max-width:300px;width:100%}.aside .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Research: lead theme in two columns, equal-height cards */
+.themes{margin-top:0}
+.theme p{max-width:none}
+.theme.lead1{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"k p" "h p" "t p";column-gap:clamp(24px,4vw,64px);row-gap:10px;align-items:start}
+.theme.lead1 .k{grid-area:k}.theme.lead1 h3{grid-area:h}.theme.lead1 p{grid-area:p;align-self:center}.theme.lead1 .chipsrow{grid-area:t;margin-top:4px}
+@media(max-width:760px){.theme.lead1{display:flex}}
+.code{margin-top:28px}
+
+/* Publications: tools in one tidy row */
+.tools{margin-top:0}
+.pub .au,.pub .ve{text-align:left}
+
+/* Experience and projects */
+.cols{margin-top:0}
+.plist{margin-top:20px}
+.proj{display:flex;flex-direction:column}
+.proj .t{margin-top:auto;padding-top:8px}
+.kit div{display:flex;flex-direction:column}
+
+/* Contact */
+.cgrid{margin-top:0}
+
+/* Intro: a still picture shows at once, the live 3D scene fades in over it */
+.stage{background:url(../images/poster-d.webp) center/cover no-repeat}
+@media(max-width:899px){.stage{background-image:url(../images/poster-m.webp)}}
+#scene{opacity:0;transition:opacity .8s ease}
+#story.live #scene{opacity:1}
+#story:not(.live) .tags{opacity:0}
+@media (prefers-reduced-motion:reduce){#scene{transition:none}}

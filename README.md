@@ -83,3 +83,11 @@ It runs `scripts/update-profile-data.mjs`, which writes `data/metrics.js`:
 Setup (once): add the repository secret `SERPAPI_KEY` (Settings > Secrets and variables > Actions > New repository secret) with your free SerpApi key.
 Manual run: Actions tab > Update profile data > Run workflow.
 To hide an automatically added work, add it to `data/content.js` with your own wording, or remove it from ORCID.
+
+## Fast first screen
+
+The intro shows a still picture of the basin at once (`assets/images/poster-d.webp` for wide screens, `poster-m.webp` for phones). The live 3D scene loads in the background and fades in over it when it is complete, or as soon as the visitor scrolls. If you change the scene a lot, make new posters with `scripts/make-posters.py`.
+
+Other speed settings:
+- `index.html` preloads the 3D code and terrain data while the page text loads. The import map must stay above those preload lines.
+- In `assets/js/basin.js`, integrated laptop and phone GPUs (Intel, Mali, Adreno and similar) use the `medium` quality tier without heavy post-processing, and every tier has a pixel budget (`maxPx`). Add `?tier=high`, `?tier=medium` or `?tier=low` to the address to test a tier.

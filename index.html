@@ -22,7 +22,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261224">
+<link rel="stylesheet" href="assets/css/site.css?v=20261227">
+<!-- the import map must come before any module preload -->
+<script type="importmap">
+{"imports":{"three":"./assets/vendor/three.module.min.js","three-addons":"./assets/vendor/three-addons.mjs","postfx":"./assets/vendor/postfx.mjs"}}
+</script>
+<!-- the intro picture shows at once; the live 3D scene replaces it when ready -->
+<link rel="preload" as="image" href="assets/images/poster-d.webp" type="image/webp" media="(min-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/images/poster-m.webp" type="image/webp" media="(max-width: 899px)" fetchpriority="high">
+<link rel="modulepreload" href="assets/js/basin-loader.js?v=20261227">
+<link rel="modulepreload" href="assets/js/basin.js?v=20261227">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="modulepreload" href="assets/vendor/three.core.min.js">
+<link rel="modulepreload" href="assets/vendor/three-addons.mjs">
+<link rel="modulepreload" href="assets/vendor/meshopt_decoder.module.js">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="assets/data/basin-meta.json?v=20261224">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="assets/data/basin-data.bin?v=20261224">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -57,7 +72,7 @@
       <div class="wrap"><div class="card bare">
         <p class="hello">Hydrologist and PhD researcher at SGGW Warsaw</p>
         <h1>Rouhollah<br>Davarpanah</h1>
-        <p class="say">I build models that show how water, crops, energy and a rising CO₂ level shape each other inside a river basin.</p>
+        <p class="say j">I build models that show how water, crops, energy and a rising CO₂ level shape each other inside a river basin.</p>
         <div class="btns">
           <a class="btn main" href="#publications">See publications</a>
           <a class="btn" href="#contact">Get in touch</a>
@@ -69,7 +84,7 @@
       <div class="wrap"><div class="card" style="--c:#cfe8ff">
         <p class="kick"><i></i>Climate</p>
         <h2>Climate sets the budget</h2>
-        <p>Rain, snow and heat decide how much water a basin gets, and rising CO₂ shifts all of them. Move the slider and watch the snow line, the crops and the air respond.</p>
+        <p class="j">Rain, snow and heat decide how much water a basin gets, and rising CO₂ shifts all of them. Move the slider and watch the snow line, the crops and the air respond.</p>
         <div class="lab">
           <label for="ppm">Atmospheric CO₂ <output id="ppmOut">425 ppm</output></label>
           <input id="ppm" type="range" min="280" max="800" step="5" value="425">
@@ -85,7 +100,7 @@
       <div class="wrap"><div class="card" style="--c:#5fb2f2">
         <p class="kick"><i></i>Water</p>
         <h2>From snow to river to aquifer</h2>
-        <p>Snowmelt and rain fill the river, the reservoir and the groundwater below. I simulate this balance with SWAT+ and test how CMIP6 climate futures change it.</p>
+        <p class="j">Snowmelt and rain fill the river, the reservoir and the groundwater below. I simulate this balance with SWAT+ and test how CMIP6 climate futures change it.</p>
         <a href="#research">How I work on this</a>
       </div></div>
     </article>
@@ -93,7 +108,7 @@
       <div class="wrap"><div class="card" style="--c:#e2b947">
         <p class="kick"><i></i>Food</p>
         <h2>Fields turn water into yield</h2>
-        <p>My Journal of Hydrology paper tested irrigation scenarios for winter wheat under a changing climate and different water delivery systems.</p>
+        <p class="j">My Journal of Hydrology paper tested irrigation scenarios for winter wheat under a changing climate and different water delivery systems.</p>
         <a href="#publications">Read the papers</a>
       </div></div>
     </article>
@@ -101,7 +116,7 @@
       <div class="wrap"><div class="card" style="--c:#f3824a">
         <p class="kick"><i></i>Energy</p>
         <h2>Water makes energy and costs it</h2>
-        <p>Turbines at the dam make power, and pumps spend it to lift water to the fields. Nexus assessment weighs these trade‑offs among the many users of one basin.</p>
+        <p class="j">Turbines at the dam make power, and pumps spend it to lift water to the fields. Nexus assessment weighs these trade‑offs among the many users of one basin.</p>
         <a href="#projects">See applied projects</a>
       </div></div>
     </article>
@@ -109,7 +124,7 @@
       <div class="wrap"><div class="card" style="--c:#8fd6a0">
         <p class="kick"><i></i>Ecosystem</p>
         <h2>What is left belongs to the river</h2>
-        <p>Wetlands, forests and the life in them depend on the water that farms, towns and power plants leave behind. A fair model counts them as water users too.</p>
+        <p class="j">Wetlands, forests and the life in them depend on the water that farms, towns and power plants leave behind. A fair model counts them as water users too.</p>
         <a href="#about">More about me</a>
       </div></div>
     </article>
@@ -120,25 +135,28 @@
 <section class="band" id="about">
   <div class="wrap about">
     <div class="photo">
-      <img src="assets/images/profile.jpg" alt="Portrait of Rouhollah Davarpanah" onerror="this.remove()">
+      <picture><source srcset="assets/images/profile.webp" type="image/webp"><img src="assets/images/profile.jpg" alt="Portrait of Rouhollah Davarpanah" width="640" height="800" loading="lazy" decoding="async" onerror="this.closest('picture').remove()"></picture>
       <div class="ini" aria-hidden="true">RD<small>Sorush</small></div>
     </div>
-    <div>
+    <div class="atext">
       <h2>Water, crops and carbon in one model</h2>
       <p>I am a PhD researcher in the Department of Hydrology, Meteorology and Water Management at Warsaw University of Life Sciences (SGGW) in Poland, working in the group of Prof. Mikołaj Piniewski. Friends and colleagues call me Sorush.</p>
       <p>My thesis asks a simple question with a hard answer. As atmospheric CO₂ keeps rising, plants close their stomata a little and grow more leaf area, so how much water do crops really use, and what does that do to river flow? I am extending SWAT+ so that it represents these elevated CO₂ effects in a dynamic and defensible way.</p>
       <p>Before Warsaw I spent more than a decade on water problems in Iran, from irrigation scheduling on farms to basin scale allocation, climate change projections and flood studies. That work still shapes what I care about, which is models that help real water users make better decisions.</p>
+    </div>
+    <aside class="aside" aria-label="Key figures and profiles">
       <div class="facts" id="facts"></div>
       <p class="src" id="metricsSource"></p>
       <div class="ids" id="ids"></div>
-    </div>
+    </aside>
   </div>
 </section>
 
 <section class="band tint" id="research">
   <div class="wrap">
-    <h2>What I am working on</h2>
-    <p class="lead">My PhD sits at the meeting point of crop physiology and catchment hydrology. Around it I keep a few connected lines of work on crop water use, climate projections and machine learning for water quality.</p>
+    <div class="shead"><h2>What I am working on</h2>
+      <p class="lead">My PhD sits at the meeting point of crop physiology and catchment hydrology. Around it I keep a few connected lines of work on crop water use, climate projections and machine learning for water quality.</p>
+    </div>
     <div class="themes" id="themes"></div>
     <div class="code" id="code"></div>
   </div>
@@ -150,8 +168,9 @@
 
 <section class="band" id="publications">
   <div class="wrap">
-    <h2>Publications</h2>
-    <p class="lead" id="coauthors"></p>
+    <div class="shead"><h2>Publications</h2>
+      <p class="lead" id="coauthors"></p>
+    </div>
     <div class="tools">
       <input id="q" type="search" placeholder="Search title, author, journal or topic" aria-label="Search publications">
       <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
@@ -165,7 +184,7 @@
 
 <section class="band tint" id="experience">
   <div class="wrap">
-    <h2>Experience and education</h2>
+    <div class="shead"><h2>Experience and education</h2></div>
     <div class="cols">
       <div><h3 class="colh">Research and work</h3><ul class="tl" id="work"></ul></div>
       <div><h3 class="colh">Education</h3><ul class="tl" id="edu"></ul></div>
@@ -183,8 +202,9 @@
 
 <section class="band" id="projects">
   <div class="wrap">
-    <h2>Applied projects</h2>
-    <p class="lead">Studies I carried out in Iran before my PhD, from farm irrigation to whole basins. Each one taught me a different model and a different kind of water problem.</p>
+    <div class="shead"><h2>Applied projects</h2>
+      <p class="lead">Studies I carried out in Iran before my PhD, from farm irrigation to whole basins. Each one taught me a different model and a different kind of water problem.</p>
+    </div>
     <div class="filters" id="pfilters" role="group" aria-label="Filter projects by field"></div>
     <div class="plist" id="plist"></div>
     <div class="kit" id="kit"></div>
@@ -193,8 +213,9 @@
 
 <section class="band" id="contact">
   <div class="wrap">
-    <h2>Let’s work on water together</h2>
-    <p class="lead">I am open to collaboration on SWAT+ development, crop and CO₂ modelling, climate impact studies and water–food–energy nexus work.</p>
+    <div class="shead"><h2>Let’s work on water together</h2>
+      <p class="lead">I am open to collaboration on SWAT+ development, crop and CO₂ modelling, climate impact studies and water–food–energy nexus work.</p>
+    </div>
     <div class="cgrid" id="cgrid"></div>
   </div>
 </section>
@@ -203,10 +224,7 @@
 
 <script src="data/content.js?v=20261221"></script>
 <script src="data/metrics.js"></script>
-<script src="assets/js/site.js?v=20261221b"></script>
-<script type="importmap">
-{"imports":{"three":"./assets/vendor/three.module.min.js","three-addons":"./assets/vendor/three-addons.mjs","postfx":"./assets/vendor/postfx.mjs"}}
-</script>
-<script type="module" src="assets/js/basin-loader.js?v=20261224"></script>
+<script src="assets/js/site.js?v=20261227"></script>
+<script type="module" src="assets/js/basin-loader.js?v=20261227"></script>
 </body>
 </html>
