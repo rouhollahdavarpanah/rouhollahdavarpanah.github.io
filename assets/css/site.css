@@ -282,3 +282,8 @@ h1,h2,h3{text-wrap:balance}
 #story.live #scene{opacity:1}
 #story:not(.live) .tags{opacity:0}
 @media (prefers-reduced-motion:reduce){#scene,.poster{transition:none}}
+
+/* Publication titles fill the whole width of their column instead of wrapping early */
+.pub h3{text-wrap:pretty;max-width:none}
+.pub > div:nth-child(2){min-width:0}
+.pub .act{gap:8px}
