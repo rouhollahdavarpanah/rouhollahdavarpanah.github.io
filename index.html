@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261227">
+<link rel="stylesheet" href="assets/css/site.css?v=20261227b">
 <!-- the import map must come before any module preload -->
 <script type="importmap">
 {"imports":{"three":"./assets/vendor/three.module.min.js","three-addons":"./assets/vendor/three-addons.mjs","postfx":"./assets/vendor/postfx.mjs"}}
@@ -63,6 +63,7 @@
 <!-- 3D intro: the stage stays on screen while the five chapters scroll over it -->
 <section id="story" aria-label="Introduction">
   <div class="stage">
+    <div class="poster" aria-hidden="true"></div>
     <canvas id="scene" aria-label="Interactive 3D model of a river basin with mountains, a reservoir, fields, a village, wind and solar power and a wetland. Drag to turn it."></canvas>
     <div class="tags" id="tags" aria-hidden="true"></div>
     <div class="dots" id="dots" role="group" aria-label="Chapters of the introduction"></div>
