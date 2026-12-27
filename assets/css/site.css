@@ -275,8 +275,8 @@ h1,h2,h3{text-wrap:balance}
 /* The poster is scaled by height and placed where the 3D camera puts the basin
    (wide screens: centre at 71% of the width; phones: centre at 50%), so the two line up.
    It fades out when the live scene fades in, so they never show together. */
-.poster{position:absolute;inset:0;pointer-events:none;background:url(../images/poster-d.webp) no-repeat;background-size:auto 100%;background-position:calc(71vw - 113.6svh) 0;transition:opacity .8s ease}
-@media(max-width:899px){.poster{background-image:url(../images/poster-m.webp);background-position:calc(50vw - 22.5svh) 0}}
+.poster{position:absolute;inset:0;pointer-events:none;background:url(../images/poster-d.webp?v=2) no-repeat;background-size:auto 100%;background-position:calc(71vw - 113.6svh) 0;transition:opacity .8s ease}
+@media(max-width:899px){.poster{background-image:url(../images/poster-m.webp?v=2);background-position:calc(50vw - 22.5svh) 0}}
 #story.live .poster{opacity:0}
 #scene{opacity:0;transition:opacity .8s ease}
 #story.live #scene{opacity:1}
